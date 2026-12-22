@@ -120,13 +120,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">Enable kernel lockdown integrity mode via GRUB boot parameter</span>
         </div>
+        
+        <p>Mitigation verification: <strong>structured</strong> (unreviewed)</p>
+        
         <pre class="remediation-commands"><code>
 grubby --update-kernel=ALL --args=&#39;lockdown=integrity&#39;
 systemctl reboot</code></pre>
@@ -137,6 +140,9 @@ systemctl reboot</code></pre>
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">Enable kernel lockdown confidentiality mode via GRUB boot parameter</span>
         </div>
+        
+        <p>Mitigation verification: <strong>structured</strong> (unreviewed)</p>
+        
         <pre class="remediation-commands"><code>
 grubby --update-kernel=ALL --args=&#39;lockdown=confidentiality&#39;
 systemctl reboot</code></pre>
@@ -225,7 +231,7 @@ systemctl reboot</code></pre>
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

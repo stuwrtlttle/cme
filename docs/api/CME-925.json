@@ -67,7 +67,7 @@
     "Windows 11",
     "Windows Server 2016+"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "wdac-audit-mode",
       "name": "WDAC policy deployment in audit mode (logging only, no blocking)",
@@ -109,7 +109,11 @@
           "source": "Microsoft — Audit WDAC policies",
           "url": "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/windows-defender-application-control/deployment/audit-wdac-policies"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

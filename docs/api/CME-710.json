@@ -45,7 +45,7 @@
     "RHEL 8",
     "Ubuntu 24.04"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "systemd-dynamic-user",
       "name": "systemd drop-in with DynamicUser=yes",
@@ -93,7 +93,49 @@
           "source": "RHEL 9 — Configuring systemd unit files",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_systemd_unit_files_to_customize_and_optimize_your_system/assembly_working-with-systemd-unit-files_working-with-systemd"
         }
-      ]
+      ],
+      "verification": {
+        "state": "structured",
+        "scope": "service",
+        "review_status": "unreviewed",
+        "basis": "systemd exposes DynamicUser via 'systemctl show -p DynamicUser'; yes allocates a transient UID/GID for the service lifetime and implies several sandboxing defaults. Per systemd.exec(5). Independent product review pending.",
+        "target_inputs": [
+          {
+            "name": "service",
+            "kind": "service",
+            "required": true,
+            "description": "The systemd service unit whose DynamicUser setting is being verified."
+          }
+        ],
+        "checks": [
+          {
+            "id": "systemd-dynamicuser",
+            "probe": {
+              "type": "systemd_property",
+              "property": "DynamicUser",
+              "target_input": "service"
+            },
+            "enabled": {
+              "values": [
+                "yes"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "no",
+                ""
+              ]
+            },
+            "otherwise": "unknown"
+          }
+        ],
+        "aggregation": "all",
+        "limitations": [
+          "Reflects the unit's loaded DynamicUser directive only.",
+          "Requires a target service to be selected; it is not a host-global check.",
+          "DynamicUser is unsuitable for services needing stable file ownership; its absence is not necessarily a misconfiguration."
+        ]
+      }
     }
   ],
   "scf_identifiers": [

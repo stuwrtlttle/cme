@@ -144,16 +144,19 @@ def main():
         "overview_copy": load_overview_copy(),
     }
 
-    if OUTPUT_DIR.exists():
-        for child in OUTPUT_DIR.iterdir():
-            if child.is_dir():
-                shutil.rmtree(child)
-            else:
-                child.unlink()
-    else:
-        OUTPUT_DIR.mkdir(parents=True)
-    (OUTPUT_DIR / "entries").mkdir()
-    (OUTPUT_DIR / "api").mkdir()
+    # docs/ can also contain hand-authored or untracked user artifacts.
+    # Never clear the output tree: update only the files generated below.
+    # Stale pages are intentionally left for explicit review rather than
+    # deleting files that may contain user changes.
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    (OUTPUT_DIR / "entries").mkdir(exist_ok=True)
+    (OUTPUT_DIR / "api").mkdir(exist_ok=True)
+    current_ids = {entry["cme_id"] for entry in entries}
+    stale_ids = sorted({path.stem for directory, suffix in (("entries", ".html"), ("api", ".json"))
+                        for path in (OUTPUT_DIR / directory).glob(f"CME-*{suffix}")
+                        if re.fullmatch(r"CME-[0-9]{3,4}", path.stem) and path.stem not in current_ids})
+    if stale_ids:
+        print("WARNING: preserved potentially stale generated pages for review: " + ", ".join(stale_ids))
 
     # Index
     tmpl = env.get_template("index.html")

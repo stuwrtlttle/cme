@@ -149,13 +149,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">Enable DNSSEC validation in systemd-resolved</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 mkdir -p /etc/systemd/resolved.conf.d &amp;&amp; printf &#39;[Resolve]\nDNSSEC=yes\n&#39; &gt; /etc/systemd/resolved.conf.d/99-cme-405-dnssec.conf
 systemctl restart systemd-resolved</code></pre>
@@ -166,6 +169,9 @@ systemctl restart systemd-resolved</code></pre>
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">Enable strict DNSSEC validation in Unbound resolver</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 printf &#39;server:\n    auto-trust-anchor-file: &#34;/var/lib/unbound/root.key&#34;\n    val-permissive-mode: no\n&#39; &gt; /etc/unbound/conf.d/cme-405-dnssec.conf
 unbound-anchor -a /var/lib/unbound/root.key || true
@@ -177,6 +183,9 @@ systemctl restart unbound</code></pre>
           <span class="remediation-platform">windows</span>
           <span class="remediation-name">Enable DNSSEC validation on Windows DNS Server</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 Set-DnsServerSetting -EnableDnsSec $true; Add-DnsServerTrustAnchor -Name &#39;.&#39; -CryptoAlgorithm RsaSha256 -KeyTag 20326 -DigestType Sha256
 Restart-Service DNS</code></pre>
@@ -308,7 +317,7 @@ Restart-Service DNS</code></pre>
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

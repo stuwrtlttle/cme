@@ -135,13 +135,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">MALLOC_PERTURB_ environment variable for heap use-after-free hardening</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 printf &#39;MALLOC_PERTURB_=165\n&#39; &gt;&gt; /etc/environment
 printf &#39;#!/bin/sh\nexport MALLOC_PERTURB_=165\n&#39; &gt; /etc/profile.d/cme-117-malloc-perturb.sh &amp;&amp; chmod 644 /etc/profile.d/cme-117-malloc-perturb.sh</code></pre>
@@ -152,6 +155,9 @@ printf &#39;#!/bin/sh\nexport MALLOC_PERTURB_=165\n&#39; &gt; /etc/profile.d/cme
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">Systemd service drop-in with MALLOC_PERTURB_ for targeted service hardening</span>
         </div>
+        
+        <p>Mitigation verification: <strong>structured</strong> (unreviewed)</p>
+        
         <pre class="remediation-commands"><code>
 mkdir -p /etc/systemd/system/&lt;service&gt;.service.d &amp;&amp; printf &#39;[Service]\nEnvironment=MALLOC_PERTURB_=165\n&#39; &gt; /etc/systemd/system/&lt;service&gt;.service.d/heap-hardening.conf
 systemctl daemon-reload
@@ -241,7 +247,7 @@ systemctl restart &lt;service&gt;</code></pre>
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

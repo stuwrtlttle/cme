@@ -40,7 +40,7 @@
     "RHEL 8",
     "Ubuntu Pro"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "kpatch-enable",
       "name": "RHEL kpatch live kernel patching",
@@ -78,7 +78,11 @@
           "source": "RHEL 9 — Managing, monitoring, and updating the kernel — Applying kernel live patches",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/managing_monitoring_and_updating_the_kernel/applying-patches-with-kernel-live-patching_managing-monitoring-and-updating-the-kernel"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

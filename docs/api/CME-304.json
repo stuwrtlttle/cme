@@ -42,7 +42,7 @@
     "SLES 15",
     "Debian 12"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "apparmor-enforce",
       "name": "AppArmor profile enforcement via aa-enforce",
@@ -83,7 +83,11 @@
           "source": "Debian Wiki — AppArmor/HowToUse",
           "url": "https://wiki.debian.org/AppArmor/HowToUse"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

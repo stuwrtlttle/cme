@@ -1,0 +1,25 @@
+{
+  "os_id": "fedora",
+  "os_version": "demo",
+  "container": "unknown",
+  "values": {
+    "kernel.randomize_va_space": "2",
+    "kernel.kptr_restrict": "0",
+    "fs.protected_symlinks": "1",
+    "fs.protected_hardlinks": "1",
+    "fs.protected_regular": "1",
+    "fs.protected_fifos": "2",
+    "selinux.enforce": "0"
+  },
+  "systemctl": {
+    "Id": "example.service",
+    "LoadState": "loaded",
+    "ActiveState": "active",
+    "MainPID": "1234",
+    "FragmentPath": "/usr/lib/systemd/system/example.service",
+    "DropInPaths": "",
+    "ProtectSystem": "no",
+    "NoNewPrivileges": "yes",
+    "ReadWritePaths": ""
+  }
+}

@@ -68,7 +68,7 @@
     "OpenShift 4.12+",
     "Podman"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "kyverno-image-verification",
       "name": "Kyverno ClusterPolicy with cosign image signature verification",
@@ -94,7 +94,11 @@
           "source": "Sigstore — Cosign Key Management",
           "url": "https://docs.sigstore.dev/cosign/key_management/overview/"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "podman-policy-json",
@@ -129,7 +133,11 @@
           "source": "RHEL 9 — Signing Container Images",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/building_running_and_managing_containers/assembly_signing-container-images_building-running-and-managing-containers"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

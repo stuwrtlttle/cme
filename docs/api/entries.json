@@ -978,5 +978,12 @@
     "tactic": "Harden",
     "category": "Application Input Validation",
     "control_layer": "Application"
+  },
+  {
+    "cme_id": "CME-1322",
+    "control_name": "Bounded Decompression (Output Size and Ratio Limits)",
+    "tactic": "Harden",
+    "category": "Application Input Validation",
+    "control_layer": "Application"
   }
 ]

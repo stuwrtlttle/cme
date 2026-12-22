@@ -50,7 +50,7 @@
       }
     ]
   },
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "systemd-psi-monitor",
       "name": "systemd PSI memory pressure monitor with journal alerting",
@@ -92,7 +92,11 @@
           "source": "RHEL 9 — Monitoring system performance with PSI",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/monitoring_and_managing_system_status_and_performance/setting-up-psi_monitoring-and-managing-system-status-and-performance"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "cgroup-memory-events-watch",
@@ -131,7 +135,11 @@
           "source": "Kernel cgroup v2 memory controller — memory.events",
           "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html#memory"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

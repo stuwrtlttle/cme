@@ -132,13 +132,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">Apache mod_headers SameSite=Lax enforcement on all cookies</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 printf &#39;&lt;IfModule mod_headers.c&gt;
   Header always edit Set-Cookie &#34;(?i)^((?!.*SameSite).*)$&#34; &#34;$1; SameSite=Lax&#34;
@@ -154,6 +157,9 @@ systemctl reload httpd</code></pre>
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">nginx proxy_cookie_flags SameSite=Lax enforcement on all proxied cookies</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 printf &#39;proxy_cookie_flags ~ samesite=lax;\n&#39; &gt; /etc/nginx/conf.d/cme-916-samesite.conf
 nginx -t
@@ -237,7 +243,7 @@ systemctl reload nginx</code></pre>
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

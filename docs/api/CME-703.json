@@ -57,7 +57,7 @@
     "Fedora",
     "Ubuntu 24.04"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "podman-rootless-setup",
       "name": "Podman rootless container setup with subordinate UID/GID allocation",
@@ -98,7 +98,11 @@
           "source": "Podman — Rootless Tutorial",
           "url": "https://github.com/containers/podman/blob/main/docs/tutorials/rootless_tutorial.md"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

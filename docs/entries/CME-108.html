@@ -109,13 +109,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">Hide kernel pointers from unprivileged users via sysctl</span>
         </div>
+        
+        <p>Mitigation verification: <strong>structured</strong> (unreviewed)</p>
+        
         <pre class="remediation-commands"><code>
 sysctl -w kernel.kptr_restrict=1
 printf &#39;kernel.kptr_restrict = 1\n&#39; &gt; /etc/sysctl.d/99-cme-108-kptr-restrict.conf</code></pre>
@@ -202,7 +205,7 @@ printf &#39;kernel.kptr_restrict = 1\n&#39; &gt; /etc/sysctl.d/99-cme-108-kptr-r
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

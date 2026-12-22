@@ -128,13 +128,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">systemd drop-in with WatchdogSec and Restart=on-failure</span>
         </div>
+        
+        <p>Mitigation verification: <strong>structured</strong> (unreviewed)</p>
+        
         <pre class="remediation-commands"><code>
 mkdir -p /etc/systemd/system/&lt;service&gt;.service.d
 printf &#39;[Service]\nWatchdogSec=30\nRestart=on-failure\nRestartSec=5s\nStartLimitIntervalSec=180\nStartLimitBurst=5\n&#39; &gt; /etc/systemd/system/&lt;service&gt;.service.d/watchdog.conf
@@ -147,6 +150,9 @@ systemctl restart &lt;service&gt;</code></pre>
           <span class="remediation-platform">kubernetes</span>
           <span class="remediation-name">Kubernetes liveness probe with restart policy</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 kubectl patch deployment &lt;deployment&gt; -n &lt;namespace&gt; --type=json -p &#39;[{&#34;op&#34;:&#34;add&#34;,&#34;path&#34;:&#34;/spec/template/spec/containers/0/livenessProbe&#34;,&#34;value&#34;:{&#34;httpGet&#34;:{&#34;path&#34;:&#34;/healthz&#34;,&#34;port&#34;:8080},&#34;initialDelaySeconds&#34;:10,&#34;periodSeconds&#34;:30,&#34;failureThreshold&#34;:3}}]&#39;</code></pre>
       </div>
@@ -238,7 +244,7 @@ kubectl patch deployment &lt;deployment&gt; -n &lt;namespace&gt; --type=json -p 
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

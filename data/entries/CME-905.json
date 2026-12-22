@@ -50,7 +50,7 @@
   "platforms": [
     "Any"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "nginx-csp-header",
       "name": "Content Security Policy header via nginx drop-in configuration",
@@ -90,7 +90,11 @@
           "source": "nginx — ngx_http_headers_module",
           "url": "https://nginx.org/en/docs/http/ngx_http_headers_module.html#add_header"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "apache-csp-header",
@@ -131,7 +135,11 @@
           "source": "Apache — mod_headers",
           "url": "https://httpd.apache.org/docs/2.4/mod/mod_headers.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

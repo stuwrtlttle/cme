@@ -57,7 +57,7 @@
     "Windows Server 2019",
     "Windows Server 2022"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "sshd-key-only-auth",
       "name": "sshd key-only authentication via drop-in config",
@@ -97,7 +97,11 @@
           "source": "sshd_config(5) — AuthenticationMethods",
           "url": "https://man.openbsd.org/sshd_config#AuthenticationMethods"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "windows-openssh-key-only",
@@ -135,7 +139,11 @@
           "source": "Microsoft — OpenSSH Server configuration for Windows",
           "url": "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-server-configuration"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

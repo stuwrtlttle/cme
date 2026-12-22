@@ -50,7 +50,7 @@
       }
     ]
   },
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "malloc-perturb-env",
       "name": "MALLOC_PERTURB_ environment variable for heap use-after-free hardening",
@@ -80,7 +80,11 @@
           "source": "glibc malloc tunables documentation",
           "url": "https://www.gnu.org/software/libc/manual/html_node/Tunables.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "systemd-malloc-perturb",
@@ -117,7 +121,41 @@
           "source": "systemd.exec — Environment variables in service units",
           "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#Environment"
         }
-      ]
+      ],
+      "verification": {
+        "state": "structured",
+        "scope": "service",
+        "review_status": "unreviewed",
+        "basis": "systemctl show exposes Environment as a space-joined KEY=VALUE list (array of strings in the org.freedesktop.systemd1 D-Bus API); MALLOC_PERTURB_ in that list enables glibc free-memory perturbation. Independent product review pending.",
+        "target_inputs": [
+          {
+            "name": "service",
+            "kind": "service",
+            "required": true,
+            "description": "The systemd service unit whose Environment block is being verified for MALLOC_PERTURB_."
+          }
+        ],
+        "checks": [
+          {
+            "id": "malloc-perturb",
+            "probe": {
+              "type": "systemd_property",
+              "property": "Environment",
+              "target_input": "service"
+            },
+            "enabled": {
+              "contains": "MALLOC_PERTURB_"
+            },
+            "otherwise": "unknown"
+          }
+        ],
+        "aggregation": "all",
+        "limitations": [
+          "Positive check only: presence of MALLOC_PERTURB_ in the unit Environment confirms the hardening is set, but its absence is reported 'unknown' (the variable may be injected by another mechanism), never 'disabled'.",
+          "Does not verify the perturb value is non-zero or that the service was restarted to pick it up.",
+          "Requires a target service and does not establish CVE-specific mitigation."
+        ]
+      }
     }
   ],
   "scf_identifiers": [

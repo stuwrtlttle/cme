@@ -152,13 +152,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">kubernetes</span>
           <span class="remediation-name">Kyverno ClusterPolicy blocking privileged containers</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 kubectl apply -f https://github.com/kyverno/kyverno/releases/download/&lt;version&gt;/install.yaml
 kubectl wait --for=condition=Ready pods -l app.kubernetes.io/part-of=kyverno -n kyverno --timeout=120s
@@ -192,6 +195,9 @@ EOF</code></pre>
           <span class="remediation-platform">kubernetes</span>
           <span class="remediation-name">OpenShift SecurityContextConstraints enforcement (restricted-v2)</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 oc get scc restricted-v2 -o name
 oc adm policy remove-scc-from-user anyuid system:serviceaccount:&lt;namespace&gt;:&lt;serviceaccount&gt;
@@ -277,7 +283,7 @@ oc adm policy remove-scc-from-user privileged system:serviceaccount:&lt;namespac
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

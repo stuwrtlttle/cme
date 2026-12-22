@@ -57,7 +57,7 @@
   "platforms": [
     "Any"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "httpd-location-auth",
       "name": "Apache httpd Location-based authorization with Require directives",
@@ -93,7 +93,11 @@
           "source": "Apache httpd — Authorization and Access Control",
           "url": "https://httpd.apache.org/docs/2.4/howto/access.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "nginx-location-auth",
@@ -130,7 +134,11 @@
           "source": "nginx — Restricting Access",
           "url": "https://docs.nginx.com/nginx/admin-guide/security-controls/configuring-http-basic-authentication/"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "iis-url-authorization",
@@ -169,7 +177,11 @@
           "source": "Microsoft — IIS URL Authorization",
           "url": "https://learn.microsoft.com/en-us/iis/configuration/system.webServer/security/authorization/"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

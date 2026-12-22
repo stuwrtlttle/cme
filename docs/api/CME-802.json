@@ -89,7 +89,7 @@
       "defaultStatus": "applicable"
     }
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "pwquality-conf-hardening",
       "name": "pam_pwquality configuration with minlen=14 and minclass=4",
@@ -119,7 +119,11 @@
           "source": "RHEL 9 Security Hardening — Password security",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/using-authselect-for-configuring-user-authentication_security-hardening"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "windows-password-policy",
@@ -158,7 +162,11 @@
           "source": "Microsoft — Password Policy",
           "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/password-policy"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

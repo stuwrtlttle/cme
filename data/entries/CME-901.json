@@ -48,7 +48,7 @@
     "RHEL 8",
     "Ubuntu 24.04"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "sshd-config-drop-in",
       "name": "SSH hardening via sshd_config.d drop-in",
@@ -88,7 +88,11 @@
           "source": "CIS RHEL 9 Benchmark — 5.2 Configure SSH Server",
           "url": "https://www.cisecurity.org/benchmark/red_hat_linux"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

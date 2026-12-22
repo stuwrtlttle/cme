@@ -54,7 +54,7 @@
       }
     ]
   },
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "sysctl-protected-links",
       "name": "sysctl protected file links hardening",
@@ -88,7 +88,103 @@
           "source": "kernel.org — Protected file links sysctl documentation",
           "url": "https://www.kernel.org/doc/Documentation/sysctl/fs.txt"
         }
-      ]
+      ],
+      "verification": {
+        "state": "structured",
+        "scope": "visible_kernel",
+        "review_status": "unreviewed",
+        "basis": "Transcribed from the existing CME Guard proof-of-concept checker; independent product review is pending.",
+        "target_inputs": [],
+        "checks": [
+          {
+            "id": "fs-protected-symlinks",
+            "probe": {
+              "type": "linux_sysctl",
+              "key": "fs.protected_symlinks"
+            },
+            "enabled": {
+              "values": [
+                "1"
+              ]
+            },
+            "otherwise": "unknown",
+            "disabled": {
+              "values": [
+                "0"
+              ]
+            }
+          },
+          {
+            "id": "fs-protected-hardlinks",
+            "probe": {
+              "type": "linux_sysctl",
+              "key": "fs.protected_hardlinks"
+            },
+            "enabled": {
+              "values": [
+                "1"
+              ]
+            },
+            "otherwise": "unknown",
+            "disabled": {
+              "values": [
+                "0"
+              ]
+            }
+          },
+          {
+            "id": "fs-protected-regular",
+            "probe": {
+              "type": "linux_sysctl",
+              "key": "fs.protected_regular"
+            },
+            "enabled": {
+              "values": [
+                "2"
+              ]
+            },
+            "otherwise": "unknown",
+            "partial": {
+              "values": [
+                "1"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "0"
+              ]
+            }
+          },
+          {
+            "id": "fs-protected-fifos",
+            "probe": {
+              "type": "linux_sysctl",
+              "key": "fs.protected_fifos"
+            },
+            "enabled": {
+              "values": [
+                "2"
+              ]
+            },
+            "otherwise": "unknown",
+            "partial": {
+              "values": [
+                "1"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "0"
+              ]
+            }
+          }
+        ],
+        "aggregation": "all",
+        "limitations": [
+          "Checks current values visible in the executing kernel namespace; container and host scope can differ.",
+          "Does not establish persistence, the actual owning configuration, workload compatibility, or CVE-specific mitigation."
+        ]
+      }
     }
   ],
   "scf_identifiers": [

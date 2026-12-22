@@ -42,7 +42,7 @@
     "RHEL 8",
     "Ubuntu 24.04"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "sysctl-bpf-hardening",
       "name": "Disable unprivileged BPF and harden BPF JIT via sysctl",
@@ -72,7 +72,67 @@
           "source": "RHEL 9 Security Hardening — Securing the kernel",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/securing-the-kernel_security-hardening"
         }
-      ]
+      ],
+      "verification": {
+        "state": "structured",
+        "scope": "visible_kernel",
+        "review_status": "unreviewed",
+        "basis": "Transcribed from the existing CME Guard proof-of-concept checker; independent product review is pending.",
+        "target_inputs": [],
+        "checks": [
+          {
+            "id": "kernel-unprivileged-bpf-disabled",
+            "probe": {
+              "type": "linux_sysctl",
+              "key": "kernel.unprivileged_bpf_disabled"
+            },
+            "enabled": {
+              "values": [
+                "1"
+              ]
+            },
+            "otherwise": "unknown",
+            "partial": {
+              "values": [
+                "2"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "0"
+              ]
+            }
+          },
+          {
+            "id": "net-core-bpf-jit-harden",
+            "probe": {
+              "type": "linux_sysctl",
+              "key": "net.core.bpf_jit_harden"
+            },
+            "enabled": {
+              "values": [
+                "2"
+              ]
+            },
+            "otherwise": "unknown",
+            "partial": {
+              "values": [
+                "1"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "0"
+              ]
+            }
+          }
+        ],
+        "aggregation": "all",
+        "limitations": [
+          "Checks current values visible in the executing kernel namespace; container and host scope can differ.",
+          "Does not establish persistence, the actual owning configuration, workload compatibility, or CVE-specific mitigation."
+        ]
+      }
     }
   ],
   "scf_identifiers": [

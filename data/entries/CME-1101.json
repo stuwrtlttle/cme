@@ -44,7 +44,7 @@
     "RHEL 8",
     "Fedora"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "dnf-automatic-security",
       "name": "dnf-automatic with security-only updates applied on schedule",
@@ -86,7 +86,11 @@
           "source": "dnf-automatic(8) man page",
           "url": "https://man7.org/linux/man-pages/man8/dnf-automatic.8.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

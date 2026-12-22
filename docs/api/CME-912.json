@@ -61,7 +61,7 @@
       }
     ]
   },
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "nginx-strict-http-parsing",
       "name": "nginx strict HTTP parsing and smuggling prevention",
@@ -97,7 +97,11 @@
           "source": "nginx — Module ngx_http_proxy_module",
           "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_http_version"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "httpd-strict-protocol-options",
@@ -134,7 +138,11 @@
           "source": "Apache httpd — HttpProtocolOptions Directive",
           "url": "https://httpd.apache.org/docs/2.4/mod/core.html#httpprotocoloptions"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "haproxy-smuggling-prevention",
@@ -171,7 +179,11 @@
           "source": "HAProxy — HTTP request smuggling protection",
           "url": "https://www.haproxy.com/documentation/haproxy-configuration-tutorials/security/http-request-smuggling/"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "iis-request-filtering-strict",
@@ -202,7 +214,11 @@
           "source": "Microsoft — Configure request filtering in IIS",
           "url": "https://learn.microsoft.com/en-us/iis/configuration/system.webserver/security/requestfiltering/"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

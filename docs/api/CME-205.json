@@ -21,12 +21,27 @@
     "CWE-668"
   ],
   "verification": {
-    "method": "Check service listen address is localhost only",
+    "method": "Confirm the service listens only on loopback (127.0.0.1 / ::1), not a routable or wildcard address. Replace <port> with the service port.",
     "commands": [
       {
-        "command": "ss -tlnp | grep ':8080'",
-        "expected": "127.0.0.1:8080",
+        "command": "ss -tlnH \"sport = :<port>\"",
+        "expected": "Local Address is 127.0.0.1 or ::1 only; no 0.0.0.0 or :: wildcard bind",
         "platform": "linux"
+      },
+      {
+        "command": "ss -tlnH | awk '{print $4}' | grep -E \":<port>$\" | grep -vqE \"^(127\\.|\\[::1\\])\" && echo EXPOSED || echo LOOPBACK_ONLY",
+        "expected": "LOOPBACK_ONLY",
+        "platform": "linux"
+      },
+      {
+        "command": "lsof -nP -iTCP:<port> -sTCP:LISTEN",
+        "expected": "Listening node is 127.0.0.1 or [::1] only",
+        "platform": "macos"
+      },
+      {
+        "command": "Get-NetTCPConnection -LocalPort <port> -State Listen | Select-Object -ExpandProperty LocalAddress",
+        "expected": "127.0.0.1 or ::1 only (no 0.0.0.0 or ::)",
+        "platform": "windows"
       }
     ]
   },
@@ -34,7 +49,7 @@
   "platforms": [
     "Any"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "bind-localhost-config",
       "name": "Configure service listen address to localhost only",
@@ -63,7 +78,11 @@
           "source": "CIS Benchmark — Network Configuration",
           "url": "https://www.cisecurity.org/benchmark"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

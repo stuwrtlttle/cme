@@ -91,17 +91,47 @@
     <section>
       <h2>Verification</h2>
       
-      <p class="verification-method">Check service listen address is localhost only</p>
+      <p class="verification-method">Confirm the service listens only on loopback (127.0.0.1 / ::1), not a routable or wildcard address. Replace &lt;port&gt; with the service port.</p>
       
       
       <div class="verification-cmd">
-        <span class="cmd-prompt">$</span> ss -tlnp | grep &#39;:8080&#39;
+        <span class="cmd-prompt">$</span> ss -tlnH &#34;sport = :&lt;port&gt;&#34;
         
-        <br><span class="cmd-expected"># Expected: 127.0.0.1:8080</span>
+        <br><span class="cmd-expected"># Expected: Local Address is 127.0.0.1 or ::1 only; no 0.0.0.0 or :: wildcard bind</span>
         
       </div>
       
       <div class="cmd-platform">Platform: linux</div>
+      
+      
+      <div class="verification-cmd">
+        <span class="cmd-prompt">$</span> ss -tlnH | awk &#39;{print $4}&#39; | grep -E &#34;:&lt;port&gt;$&#34; | grep -vqE &#34;^(127\.|\[::1\])&#34; &amp;&amp; echo EXPOSED || echo LOOPBACK_ONLY
+        
+        <br><span class="cmd-expected"># Expected: LOOPBACK_ONLY</span>
+        
+      </div>
+      
+      <div class="cmd-platform">Platform: linux</div>
+      
+      
+      <div class="verification-cmd">
+        <span class="cmd-prompt">$</span> lsof -nP -iTCP:&lt;port&gt; -sTCP:LISTEN
+        
+        <br><span class="cmd-expected"># Expected: Listening node is 127.0.0.1 or [::1] only</span>
+        
+      </div>
+      
+      <div class="cmd-platform">Platform: macos</div>
+      
+      
+      <div class="verification-cmd">
+        <span class="cmd-prompt">$</span> Get-NetTCPConnection -LocalPort &lt;port&gt; -State Listen | Select-Object -ExpandProperty LocalAddress
+        
+        <br><span class="cmd-expected"># Expected: 127.0.0.1 or ::1 only (no 0.0.0.0 or ::)</span>
+        
+      </div>
+      
+      <div class="cmd-platform">Platform: windows</div>
       
       
     </section>
@@ -109,13 +139,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">Configure service listen address to localhost only</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 sed -i &#39;s/^\(\s*bind_address\s*=\s*\)0\.0\.0\.0/\1127.0.0.1/&#39; &lt;config_file&gt;
 systemctl restart &lt;service&gt;</code></pre>
@@ -198,7 +231,7 @@ systemctl restart &lt;service&gt;</code></pre>
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

@@ -152,13 +152,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">rhel</span>
           <span class="remediation-name">firewalld zone-based service restriction</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 systemctl enable --now firewalld
 firewall-cmd --set-default-zone=drop
@@ -172,6 +175,9 @@ firewall-cmd --reload</code></pre>
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">nftables default-deny ruleset with per-service allowlisting</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 printf &#39;#!/usr/sbin/nft -f\nflush ruleset\ntable inet filter {\n  chain input {\n    type filter hook input priority 0; policy drop;\n    ct state established,related accept\n    ct state invalid drop\n    iif lo accept\n    ip protocol icmp accept\n    ip6 nexthdr icmpv6 accept\n    ip saddr &lt;mgmt_cidr&gt; tcp dport 22 accept\n    ip saddr &lt;client_cidr&gt; tcp dport &lt;service_port&gt; accept\n  }\n  chain forward {\n    type filter hook forward priority 0; policy drop;\n  }\n  chain output {\n    type filter hook output priority 0; policy accept;\n  }\n}\n&#39; &gt; /etc/nftables/cme-202.nft
 grep -q &#39;cme-202.nft&#39; /etc/sysconfig/nftables.conf 2&gt;/dev/null || echo &#39;include &#34;/etc/nftables/cme-202.nft&#34;&#39; &gt;&gt; /etc/sysconfig/nftables.conf
@@ -287,7 +293,7 @@ systemctl enable nftables</code></pre>
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

@@ -42,7 +42,7 @@
     "RHEL 8",
     "Ubuntu 24.04"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "grub-lockdown-integrity",
       "name": "Enable kernel lockdown integrity mode via GRUB boot parameter",
@@ -75,7 +75,38 @@
           "source": "RHEL 9 — Security Hardening",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/index"
         }
-      ]
+      ],
+      "verification": {
+        "state": "structured",
+        "scope": "visible_kernel",
+        "review_status": "unreviewed",
+        "basis": "Transcribed from the existing bounded CME Guard verification interpreter; independent product review is pending.",
+        "target_inputs": [],
+        "checks": [
+          {
+            "id": "kernel-lockdown",
+            "probe": {
+              "type": "linux_lockdown"
+            },
+            "enabled": {
+              "values": [
+                "integrity",
+                "confidentiality"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "none"
+              ]
+            },
+            "otherwise": "unknown"
+          }
+        ],
+        "aggregation": "all",
+        "limitations": [
+          "Checks current runtime state only; persistence, applied configuration ownership and CVE-specific effectiveness are not established."
+        ]
+      }
     },
     {
       "id": "grub-lockdown-confidentiality",
@@ -109,7 +140,42 @@
           "source": "RHEL 9 — Security Hardening",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/index"
         }
-      ]
+      ],
+      "verification": {
+        "state": "structured",
+        "scope": "visible_kernel",
+        "review_status": "unreviewed",
+        "basis": "Transcribed from the existing bounded CME Guard verification interpreter; independent product review is pending.",
+        "target_inputs": [],
+        "checks": [
+          {
+            "id": "kernel-lockdown",
+            "probe": {
+              "type": "linux_lockdown"
+            },
+            "enabled": {
+              "values": [
+                "confidentiality"
+              ]
+            },
+            "partial": {
+              "values": [
+                "integrity"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "none"
+              ]
+            },
+            "otherwise": "unknown"
+          }
+        ],
+        "aggregation": "all",
+        "limitations": [
+          "Checks current runtime state only; persistence, applied configuration ownership and CVE-specific effectiveness are not established."
+        ]
+      }
     }
   ],
   "scf_identifiers": [

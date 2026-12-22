@@ -47,7 +47,7 @@
     "RHEL 8",
     "Ubuntu 24.04"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "sysctl-max-user-namespaces",
       "name": "Disable unprivileged user namespaces via user.max_user_namespaces sysctl",
@@ -77,7 +77,37 @@
           "source": "RHEL 9 Security Hardening — Reducing kernel attack surface",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/reducing-kernel-attack-surface_security-hardening"
         }
-      ]
+      ],
+      "verification": {
+        "state": "structured",
+        "scope": "visible_kernel",
+        "review_status": "unreviewed",
+        "basis": "Transcribed from the existing CME Guard proof-of-concept checker; independent product review is pending.",
+        "target_inputs": [],
+        "checks": [
+          {
+            "id": "user-max-user-namespaces",
+            "probe": {
+              "type": "linux_sysctl",
+              "key": "user.max_user_namespaces"
+            },
+            "enabled": {
+              "values": [
+                "0"
+              ]
+            },
+            "otherwise": "unknown",
+            "disabled": {
+              "integer_gt": 0
+            }
+          }
+        ],
+        "aggregation": "all",
+        "limitations": [
+          "Checks current values visible in the executing kernel namespace; container and host scope can differ.",
+          "Does not establish persistence, the actual owning configuration, workload compatibility, or CVE-specific mitigation."
+        ]
+      }
     },
     {
       "id": "sysctl-unprivileged-userns-clone",
@@ -108,7 +138,39 @@
           "source": "Debian Wiki — User Namespaces",
           "url": "https://wiki.debian.org/UserNamespaces"
         }
-      ]
+      ],
+      "verification": {
+        "state": "structured",
+        "scope": "visible_kernel",
+        "review_status": "unreviewed",
+        "basis": "Debian/Ubuntu kernels carry kernel.unprivileged_userns_clone; value 0 disables creation of user namespaces by unprivileged processes. Independent product review pending.",
+        "target_inputs": [],
+        "checks": [
+          {
+            "id": "unprivileged-userns-clone",
+            "probe": {
+              "type": "linux_sysctl",
+              "key": "kernel.unprivileged_userns_clone"
+            },
+            "enabled": {
+              "values": [
+                "0"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "1"
+              ]
+            },
+            "otherwise": "unknown"
+          }
+        ],
+        "aggregation": "all",
+        "limitations": [
+          "Specific to Debian-family kernels that ship this non-mainline knob; on RHEL/Fedora use user.max_user_namespaces (covered by the linux variant).",
+          "Reflects the current runtime value only; it does not establish persistence across reboot or the owning configuration file."
+        ]
+      }
     }
   ],
   "scf_identifiers": [

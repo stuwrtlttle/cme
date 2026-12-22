@@ -46,7 +46,7 @@
       }
     ]
   },
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "dnsmasq-stop-rebind",
       "name": "dnsmasq DNS rebinding protection via stop-dns-rebind",
@@ -75,7 +75,11 @@
           "source": "dnsmasq man page — stop-dns-rebind",
           "url": "https://thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "unbound-private-address",
@@ -105,7 +109,11 @@
           "source": "Unbound documentation — private-address",
           "url": "https://unbound.docs.nlnetlabs.nl/en/latest/manpages/unbound.conf.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

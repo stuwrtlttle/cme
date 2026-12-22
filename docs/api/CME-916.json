@@ -45,7 +45,7 @@
       }
     ]
   },
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "apache-samesite-enforcement",
       "name": "Apache mod_headers SameSite=Lax enforcement on all cookies",
@@ -81,7 +81,11 @@
           "source": "Apache mod_headers — Header Directive",
           "url": "https://httpd.apache.org/docs/2.4/mod/mod_headers.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "nginx-samesite-enforcement",
@@ -118,7 +122,11 @@
           "source": "nginx proxy_cookie_flags directive",
           "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_cookie_flags"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

@@ -68,7 +68,7 @@
     "Debian 10+",
     "Ubuntu 20.04+"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "usbguard-default-block",
       "name": "USBGuard default-block policy from currently connected devices",
@@ -111,7 +111,11 @@
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/security_hardening/index",
           "section": "Chapter 11"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

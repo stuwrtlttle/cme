@@ -115,7 +115,7 @@
       }
     ]
   },
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "jvm-serial-filter",
       "name": "JVM-wide deserialization type filter via java.security",
@@ -155,7 +155,11 @@
           "source": "JEP 290 — Filter Incoming Serialization Data",
           "url": "https://openjdk.org/jeps/290"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "python-yaml-safe-default",
@@ -189,7 +193,11 @@
           "source": "CWE-502 — Deserialization of Untrusted Data",
           "url": "https://cwe.mitre.org/data/definitions/502.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "spring-validation-enforcement",
@@ -223,7 +231,11 @@
           "source": "OWASP Input Validation Cheat Sheet",
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "references": [

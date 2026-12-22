@@ -36,7 +36,7 @@
     "RHEL 8",
     "Fedora"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "semanage-confined-users",
       "name": "Map login users to SELinux confined types via semanage",
@@ -77,7 +77,11 @@
           "source": "RHEL 9 Security Hardening — SELinux Users",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/using-selinux_security-hardening"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

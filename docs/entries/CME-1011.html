@@ -129,13 +129,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">kubernetes</span>
           <span class="remediation-name">Kubernetes API server audit policy for security-relevant events</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 printf &#39;apiVersion: audit.k8s.io/v1
 kind: Policy
@@ -170,6 +173,9 @@ mkdir -p /var/log/kubernetes</code></pre>
           <span class="remediation-platform">kubernetes</span>
           <span class="remediation-name">OpenShift API server audit profile (WriteRequestBodies)</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 oc patch apiserver cluster --type=merge -p &#39;{&#34;spec&#34;:{&#34;audit&#34;:{&#34;profile&#34;:&#34;WriteRequestBodies&#34;}}}&#39;</code></pre>
       </div>
@@ -255,7 +261,7 @@ oc patch apiserver cluster --type=merge -p &#39;{&#34;spec&#34;:{&#34;audit&#34;
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

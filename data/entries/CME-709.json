@@ -51,7 +51,7 @@
     "Ubuntu 24.04",
     "Fedora"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "systemd-sandbox-drop-in",
       "name": "systemd drop-in with ProtectSystem, PrivateTmp, PrivateDevices, and ProtectHome",
@@ -99,7 +99,117 @@
           "source": "RHEL 9 — Configuring systemd unit files",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_systemd_unit_files_to_customize_and_optimize_your_system/assembly_working-with-systemd-unit-files_working-with-systemd"
         }
-      ]
+      ],
+      "verification": {
+        "state": "structured",
+        "scope": "service",
+        "review_status": "unreviewed",
+        "basis": "systemd exposes the sandboxing directives ProtectSystem, PrivateTmp, PrivateDevices and ProtectHome via 'systemctl show'. Per systemd.exec(5). Independent product review pending.",
+        "target_inputs": [
+          {
+            "name": "service",
+            "kind": "service",
+            "required": true,
+            "description": "The systemd service unit whose sandboxing directives are being verified."
+          }
+        ],
+        "checks": [
+          {
+            "id": "systemd-protectsystem",
+            "probe": {
+              "type": "systemd_property",
+              "property": "ProtectSystem",
+              "target_input": "service"
+            },
+            "enabled": {
+              "values": [
+                "strict",
+                "full"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "no",
+                ""
+              ]
+            },
+            "otherwise": "unknown",
+            "partial": {
+              "values": [
+                "yes"
+              ]
+            }
+          },
+          {
+            "id": "systemd-privatetmp",
+            "probe": {
+              "type": "systemd_property",
+              "property": "PrivateTmp",
+              "target_input": "service"
+            },
+            "enabled": {
+              "values": [
+                "yes"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "no",
+                ""
+              ]
+            },
+            "otherwise": "unknown"
+          },
+          {
+            "id": "systemd-privatedevices",
+            "probe": {
+              "type": "systemd_property",
+              "property": "PrivateDevices",
+              "target_input": "service"
+            },
+            "enabled": {
+              "values": [
+                "yes"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "no",
+                ""
+              ]
+            },
+            "otherwise": "unknown"
+          },
+          {
+            "id": "systemd-protecthome",
+            "probe": {
+              "type": "systemd_property",
+              "property": "ProtectHome",
+              "target_input": "service"
+            },
+            "enabled": {
+              "values": [
+                "yes",
+                "read-only",
+                "tmpfs"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "no",
+                ""
+              ]
+            },
+            "otherwise": "unknown"
+          }
+        ],
+        "aggregation": "all",
+        "limitations": [
+          "Reflects the unit's loaded sandboxing directives only; it does not prove the service was restarted into this configuration.",
+          "Requires a target service to be selected; it is not a host-global check.",
+          "A service may be adequately isolated by other means; absence of these directives is not proof of exposure."
+        ]
+      }
     }
   ],
   "scf_identifiers": [

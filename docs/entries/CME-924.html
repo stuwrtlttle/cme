@@ -146,13 +146,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">windows</span>
           <span class="remediation-name">Enable Arbitrary Code Guard (ACG) per-process via Set-ProcessMitigation</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 Set-ProcessMitigation -Name &lt;process&gt;.exe -Enable DisableDynamicCode</code></pre>
       </div>
@@ -255,7 +258,7 @@ Set-ProcessMitigation -Name &lt;process&gt;.exe -Enable DisableDynamicCode</code
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

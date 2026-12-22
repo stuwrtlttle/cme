@@ -109,13 +109,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">sudoers.d drop-in with command allowlists and hardening defaults</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 printf &#39;Defaults requiretty\nDefaults use_pty\nDefaults logfile=/var/log/sudo.log\nDefaults timestamp_timeout=5\n&#39; &gt; /etc/sudoers.d/00-cme-708-defaults &amp;&amp; visudo -cf /etc/sudoers.d/00-cme-708-defaults
 printf &#39;%%&lt;admin_group&gt; ALL=(root) /usr/bin/systemctl restart *, /usr/bin/journalctl, /usr/sbin/reboot, /usr/bin/dnf update\n&#39; &gt; /etc/sudoers.d/10-cme-708-admins &amp;&amp; visudo -cf /etc/sudoers.d/10-cme-708-admins
@@ -205,7 +208,7 @@ cp /etc/sudoers /etc/sudoers.bak.cme-708 &amp;&amp; sed -i &#39;s/^\(%[a-z].*ALL
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

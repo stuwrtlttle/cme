@@ -46,7 +46,7 @@
       }
     ]
   },
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "systemd-drop-in",
       "name": "systemd drop-in with WatchdogSec and Restart=on-failure",
@@ -94,7 +94,69 @@
           "source": "RHEL 9 — Configuring systemd service restart",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_systemd_unit_files_to_customize_and_optimize_your_system/assembly_working-with-systemd-unit-files_working-with-systemd"
         }
-      ]
+      ],
+      "verification": {
+        "state": "structured",
+        "scope": "service",
+        "review_status": "unreviewed",
+        "basis": "systemctl show reports Restart as one of the documented enum strings (systemd.service(5)) and exposes the WatchdogSec directive as the WatchdogUSec property in microseconds (0 when disabled), per the org.freedesktop.systemd1 D-Bus API. Independent product review pending.",
+        "target_inputs": [
+          {
+            "name": "service",
+            "kind": "service",
+            "required": true,
+            "description": "The systemd service unit whose Restart policy and watchdog timeout are being verified."
+          }
+        ],
+        "checks": [
+          {
+            "id": "restart-policy",
+            "probe": {
+              "type": "systemd_property",
+              "property": "Restart",
+              "target_input": "service"
+            },
+            "enabled": {
+              "values": [
+                "always",
+                "on-failure",
+                "on-abnormal",
+                "on-abort",
+                "on-watchdog"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "no"
+              ]
+            },
+            "otherwise": "unknown"
+          },
+          {
+            "id": "watchdog-timeout",
+            "probe": {
+              "type": "systemd_property",
+              "property": "WatchdogUSec",
+              "target_input": "service"
+            },
+            "enabled": {
+              "integer_gt": 0
+            },
+            "disabled": {
+              "values": [
+                "0"
+              ]
+            },
+            "otherwise": "unknown"
+          }
+        ],
+        "aggregation": "all",
+        "limitations": [
+          "Both an auto-restart policy and a non-zero watchdog timeout must be present for 'enabled'; a service with restart but no watchdog reports 'partial', which is the intended reading of this control.",
+          "Restart=on-success is treated as 'unknown' because it does not provide failure resilience.",
+          "Reflects the loaded unit configuration, not proof the service was restarted into this state; requires a target service and does not establish CVE-specific mitigation."
+        ]
+      }
     },
     {
       "id": "kubernetes-liveness-probe",
@@ -117,7 +179,11 @@
           "source": "Kubernetes — Configure Liveness Probes",
           "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

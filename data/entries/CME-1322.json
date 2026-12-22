@@ -1,0 +1,266 @@
+{
+  "cme_id": "CME-1322",
+  "control_name": "Bounded Decompression (Output Size and Ratio Limits)",
+  "description": "Enforces hard limits on decompression operations to prevent compression-bomb (data-amplification) denial-of-service, where a small highly-compressed input expands to an output large enough to exhaust memory, disk, or CPU. The control has four elements: (1) a maximum decompressed output-size cap that aborts the operation once the byte budget is exceeded; (2) a compression-ratio cap that aborts when output/input exceeds a safe threshold (e.g. 100:1), catching bombs that stay under an absolute size limit; (3) incremental enforcement during streaming decompression \u2014 the cap is checked as bytes are produced, never decompress-then-measure, so memory is never allocated past the budget; and (4) nesting/recursion-depth limits for nested archives (zip-in-zip, multi-layer gzip). It applies to HTTP request/response bodies carrying Content-Encoding gzip/deflate/br/zstd, uploaded archives (zip/tar.gz), and image/document codecs. This is distinct from CME-1317 (XML entity expansion / billion-laughs, which is DTD-specific) and CME-1316 (regex/algorithmic complexity); it complements the OS/kernel resource caps of CME-114 (ulimit) and CME-704 (cgroups) by failing fast at the application layer before the host-level limit is reached, keeping the service alive rather than letting the whole process be OOM-killed.",
+  "tactic": "Harden",
+  "category": "Application Input Validation",
+  "category_id": "application-input-validation",
+  "function_id": "input-validation",
+  "control_layer": "Application",
+  "effect_mode": "preventive",
+  "evidence_state": "unquantified",
+  "efficacy": {
+    "conditions": [
+      "Effective only when the size/ratio cap is enforced on every untrusted decompression path; a single unbounded path (such as a library default that decompresses fully before any check) negates the control.",
+      "The cap must be enforced incrementally while the stream is decompressed \u2014 a decompress-then-measure implementation still allows memory exhaustion before the check runs.",
+      "The chosen output-size and ratio thresholds must sit above legitimate payload sizes for the application and below the host memory/cgroup budget to avoid both false rejections and ineffective caps."
+    ]
+  },
+  "attenuation_type": "deterministic",
+  "cvss_vector_impacts": [
+    {
+      "metric": "A",
+      "from": "H",
+      "to": "L",
+      "rationale": "An attacker can still submit a compression bomb, but the decompressor aborts once the output-size or ratio budget is reached, so the memory/CPU consumed per request is bounded by the cap rather than by the attacker-chosen expansion factor. A single request can no longer exhaust host resources; impact is reduced to the transient cost of rejecting the oversized stream."
+    }
+  ],
+  "cwe_relationships": [
+    "CWE-409",
+    "CWE-400",
+    "CWE-770"
+  ],
+  "confidence": "High",
+  "platforms": [
+    "Any",
+    "RHEL 9",
+    "RHEL 10"
+  ],
+  "verification": {
+    "method": "Verify that untrusted decompression paths enforce an output-size cap and/or compression-ratio limit, and that HTTP intermediaries bound the compressed request-body size (which bounds the worst-case decompressed output for a given ratio).",
+    "commands": [
+      {
+        "command": "grep -rniE 'max.?decompress|decompress.*(limit|max|budget)|max.?ratio|compression.?ratio|setMaxDecompressedSize|maxBytes|LimitedInputStream|zbytes|output.?limit' <app_source>/ | head -20",
+        "expected": "Decompression calls are guarded by an explicit output-size or ratio limit (e.g. Commons Compress setMaxDecompressedSize, a bounded/limited InputStream, or an incremental byte counter that aborts past a budget)",
+        "platform": "any"
+      },
+      {
+        "command": "grep -rnE 'gzip\\.decompress\\(|zlib\\.decompress\\(|\\.read\\(\\)[^)]*#.*untrusted|ZipFile\\(.*\\)\\.extractall\\(|tarfile\\.open\\(.*\\)\\.extractall\\(' <app_source>/ | head -20",
+        "expected": "Zero unbounded matches \u2014 decompress()/extractall() on untrusted input without a size or member-count limit is a compression-bomb vector",
+        "platform": "any"
+      },
+      {
+        "command": "grep -rEi 'client_max_body_size' /etc/nginx/nginx.conf /etc/nginx/conf.d/*.conf 2>/dev/null",
+        "expected": "A finite client_max_body_size (not 0, which disables the limit) bounding the compressed request-body size",
+        "platform": "linux"
+      },
+      {
+        "command": "grep -rEi 'LimitRequestBody' /etc/httpd/conf/httpd.conf /etc/httpd/conf.d/*.conf 2>/dev/null",
+        "expected": "A non-zero LimitRequestBody directive bounding the compressed request-body size",
+        "platform": "linux"
+      }
+    ]
+  },
+  "known_mitigations": [
+    {
+      "id": "python-bounded-decompress",
+      "name": "Python incremental bounded decompression helper",
+      "platform": "any",
+      "precondition": "command -v python3 >/dev/null 2>&1",
+      "steps": [
+        {
+          "description": "Create a reusable helper that decompresses a gzip/zlib stream incrementally and raises before the output exceeds a byte budget or the ratio exceeds a threshold, so memory is never allocated past the cap. Replace direct gzip.decompress()/zlib.decompress() calls on untrusted input with bounded_decompress().",
+          "command": "cat > <app_source>/bounded_decompress.py << 'PY'\nimport zlib\n\nclass DecompressionLimitError(Exception):\n    pass\n\ndef bounded_decompress(data, max_output=64 * 1024 * 1024, max_ratio=100, wbits=zlib.MAX_WBITS | 16, chunk=65536):\n    \"\"\"Incrementally inflate `data`, aborting if output exceeds max_output bytes\n    or output/input exceeds max_ratio. wbits=47 handles gzip; use 15 for raw zlib.\n    The budget is checked per chunk, so memory is never allocated past the cap.\"\"\"\n    d = zlib.decompressobj(wbits)\n    out = bytearray()\n    produced = 0\n    remaining = data\n    while True:\n        part = d.decompress(remaining, chunk)\n        remaining = d.unconsumed_tail\n        if not part and not remaining:\n            break\n        produced += len(part)\n        if produced > max_output:\n            raise DecompressionLimitError(\"decompressed output exceeds max_output\")\n        if data and produced > max_ratio * len(data):\n            raise DecompressionLimitError(\"compression ratio exceeds max_ratio\")\n        out.extend(part)\n        if d.eof and not remaining:\n            break\n    return bytes(out)\nPY",
+          "idempotent": true,
+          "requires_restart": "service",
+          "reversible": true,
+          "undo": "rm -f <app_source>/bounded_decompress.py"
+        }
+      ],
+      "verify": "python3 -c \"import sys; sys.path.insert(0, '<app_source>'); from bounded_decompress import bounded_decompress, DecompressionLimitError; import zlib; bomb=zlib.compress(b'A'*10_000_000);\\ntry:\\n bounded_decompress(bomb, max_output=1024, wbits=15); print('FAIL: no limit')\\nexcept DecompressionLimitError: print('OK: limit enforced')\"",
+      "references": [
+        {
+          "source": "Python zlib \u2014 decompressobj (incremental decompression)",
+          "url": "https://docs.python.org/3/library/zlib.html#zlib.decompressobj"
+        },
+        {
+          "source": "CWE-409: Improper Handling of Highly Compressed Data (Data Amplification)",
+          "url": "https://cwe.mitre.org/data/definitions/409.html"
+        }
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Helper verify snippet exercises the limit path but assumes the app imports the helper on all untrusted decompression paths; coverage across call sites needs manual review."
+      }
+    },
+    {
+      "id": "nginx-limit-compressed-body",
+      "name": "nginx request-body size limit (bounds compressed input)",
+      "platform": "linux",
+      "precondition": "command -v nginx >/dev/null 2>&1",
+      "steps": [
+        {
+          "description": "Create a drop-in that caps the compressed request body at 10 MB. Combined with a downstream ratio cap this bounds worst-case decompressed output; adjust the value to the largest legitimate upload for the application.",
+          "command": "printf 'client_max_body_size 10m;\\n' > /etc/nginx/conf.d/cme-1322-body-limit.conf",
+          "idempotent": true,
+          "requires_restart": "none",
+          "reversible": true,
+          "undo": "rm -f /etc/nginx/conf.d/cme-1322-body-limit.conf"
+        },
+        {
+          "description": "Validate nginx configuration syntax before reloading",
+          "command": "nginx -t",
+          "idempotent": true,
+          "requires_restart": "none",
+          "reversible": false
+        },
+        {
+          "description": "Reload nginx to apply the body-size limit",
+          "command": "systemctl reload nginx",
+          "idempotent": true,
+          "requires_restart": "none",
+          "reversible": false
+        }
+      ],
+      "verify": "grep -R 'client_max_body_size' /etc/nginx/conf.d/cme-1322-body-limit.conf",
+      "references": [
+        {
+          "source": "nginx \u2014 ngx_http_core_module client_max_body_size",
+          "url": "https://nginx.org/en/docs/http/ngx_http_core_module.html#client_max_body_size"
+        }
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Bounding compressed input size is a partial control; it limits amplification blast radius only in combination with an application-layer output/ratio cap."
+      }
+    },
+    {
+      "id": "httpd-limit-compressed-body",
+      "name": "Apache httpd LimitRequestBody (bounds compressed input)",
+      "platform": "linux",
+      "precondition": "command -v apachectl >/dev/null 2>&1 || command -v httpd >/dev/null 2>&1",
+      "steps": [
+        {
+          "description": "Create a drop-in setting LimitRequestBody to 10 MB (10485760 bytes), bounding the compressed request body; adjust to the largest legitimate upload for the application.",
+          "command": "printf 'LimitRequestBody 10485760\\n' > /etc/httpd/conf.d/cme-1322-body-limit.conf",
+          "idempotent": true,
+          "requires_restart": "none",
+          "reversible": true,
+          "undo": "rm -f /etc/httpd/conf.d/cme-1322-body-limit.conf"
+        },
+        {
+          "description": "Test httpd configuration for syntax errors",
+          "command": "apachectl configtest",
+          "idempotent": true,
+          "requires_restart": "none",
+          "reversible": false
+        },
+        {
+          "description": "Reload httpd to apply the body-size limit",
+          "command": "systemctl reload httpd",
+          "idempotent": true,
+          "requires_restart": "none",
+          "reversible": false
+        }
+      ],
+      "verify": "grep -Ri 'LimitRequestBody' /etc/httpd/conf.d/cme-1322-body-limit.conf",
+      "references": [
+        {
+          "source": "Apache httpd \u2014 LimitRequestBody Directive",
+          "url": "https://httpd.apache.org/docs/2.4/mod/core.html#limitrequestbody"
+        }
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Bounding compressed input size is a partial control; it limits amplification blast radius only in combination with an application-layer output/ratio cap."
+      }
+    },
+    {
+      "id": "iis-max-content-length",
+      "name": "IIS request-body size limit (bounds compressed input)",
+      "platform": "windows",
+      "precondition": "Get-WebConfigurationProperty -Filter 'system.webServer/security/requestFiltering/requestLimits' -PSPath 'IIS:\\' -Name maxAllowedContentLength -ErrorAction SilentlyContinue",
+      "steps": [
+        {
+          "description": "Set maxAllowedContentLength to 10 MB (10485760 bytes), capping the compressed request-body size IIS will accept; combined with a downstream ratio cap this bounds worst-case decompressed output. Adjust to the largest legitimate upload for the application.",
+          "command": "Set-WebConfigurationProperty -Filter 'system.webServer/security/requestFiltering/requestLimits' -PSPath 'IIS:\\' -Name maxAllowedContentLength -Value 10485760",
+          "idempotent": true,
+          "requires_restart": "none",
+          "reversible": true,
+          "undo": "Set-WebConfigurationProperty -Filter 'system.webServer/security/requestFiltering/requestLimits' -PSPath 'IIS:\\' -Name maxAllowedContentLength -Value 30000000"
+        }
+      ],
+      "verify": "Get-WebConfigurationProperty -Filter 'system.webServer/security/requestFiltering/requestLimits' -PSPath 'IIS:\\' -Name maxAllowedContentLength | Select-Object -ExpandProperty Value",
+      "references": [
+        {
+          "source": "Microsoft \u2014 Request Limits <requestLimits> (maxAllowedContentLength)",
+          "url": "https://learn.microsoft.com/en-us/iis/configuration/system.webserver/security/requestfiltering/requestlimits/"
+        }
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Bounding compressed input size is a partial control; it limits amplification blast radius only in combination with an application-layer output/ratio cap."
+      }
+    }
+  ],
+  "scf_identifiers": [
+    "NET-02.1",
+    "WEB-09"
+  ],
+  "relationships": [
+    {
+      "target_namespace": "CWE",
+      "target_id": "CWE-409",
+      "relationship_type": "mitigates",
+      "method": "supportive",
+      "evidence_state": "unquantified"
+    },
+    {
+      "target_namespace": "CWE",
+      "target_id": "CWE-400",
+      "relationship_type": "mitigates",
+      "method": "supportive",
+      "evidence_state": "unquantified"
+    },
+    {
+      "target_namespace": "CWE",
+      "target_id": "CWE-770",
+      "relationship_type": "mitigates",
+      "method": "supportive",
+      "evidence_state": "unquantified"
+    },
+    {
+      "target_namespace": "CME",
+      "target_id": "CME-1317",
+      "relationship_type": "supports",
+      "method": "supportive",
+      "rationale": "CME-1317 handles XML entity-expansion amplification; this entry handles byte-stream/archive compression amplification. Together they cover the data-amplification DoS surface."
+    },
+    {
+      "target_namespace": "CME",
+      "target_id": "CME-704",
+      "relationship_type": "supported_by",
+      "method": "supportive",
+      "rationale": "cgroup memory limits provide a host-level backstop if an application decompression path is missed by the application-layer cap."
+    }
+  ],
+  "framework_bindings": [
+    {
+      "namespace": "CVSS",
+      "version": "4.0",
+      "identifier": "Environmental/A",
+      "value": "H->L",
+      "relationship_type": "maps_to"
+    },
+    {
+      "namespace": "SCF",
+      "identifier": "NET-02.1",
+      "relationship_type": "maps_to"
+    },
+    {
+      "namespace": "SCF",
+      "identifier": "WEB-09",
+      "relationship_type": "maps_to"
+    }
+  ]
+}

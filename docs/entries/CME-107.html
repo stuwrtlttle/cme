@@ -120,13 +120,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">Disable kernel module loading at runtime via sysctl</span>
         </div>
+        
+        <p>Mitigation verification: <strong>structured</strong> (unreviewed)</p>
+        
         <pre class="remediation-commands"><code>
 lsmod | sort
 sysctl -w kernel.modules_disabled=1
@@ -216,7 +219,7 @@ printf &#39;kernel.modules_disabled = 1\n&#39; &gt; /etc/sysctl.d/99-cme-107-mod
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

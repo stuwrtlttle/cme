@@ -156,13 +156,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">rhel</span>
           <span class="remediation-name">Apache httpd Location-based authorization with Require directives</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 printf &#39;&lt;Location /admin&gt;
   AuthType Basic
@@ -189,6 +192,9 @@ systemctl reload httpd</code></pre>
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">nginx location-based authorization with deny/auth_basic directives</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 printf &#39;location /admin {
   auth_basic &#34;Restricted&#34;;
@@ -212,6 +218,9 @@ systemctl reload nginx</code></pre>
           <span class="remediation-platform">windows</span>
           <span class="remediation-name">IIS URL Authorization rules for restricted paths</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 Install-WindowsFeature Web-Url-Auth
 Remove-WebConfigurationProperty -Filter &#39;/system.webServer/security/authorization&#39; -PSPath &#39;IIS:\Sites\Default Web Site\admin&#39; -Name &#39;collection&#39; -AtElement @{users=&#39;*&#39;;roles=&#39;&#39;;verbs=&#39;&#39;} -ErrorAction SilentlyContinue; Add-WebConfigurationProperty -Filter &#39;/system.webServer/security/authorization&#39; -PSPath &#39;IIS:\Sites\Default Web Site\admin&#39; -Name &#39;collection&#39; -Value @{accessType=&#39;Allow&#39;;roles=&#39;Administrators&#39;}
@@ -295,7 +304,7 @@ Add-WebConfigurationProperty -Filter &#39;/system.webServer/security/authorizati
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

@@ -35,7 +35,7 @@
     "RHEL 8",
     "Ubuntu 24.04"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "sysctl-kexec-disable",
       "name": "Disable kexec_load via sysctl (one-way latch)",
@@ -64,7 +64,39 @@
           "source": "RHEL 9 Security Hardening — Protecting the kernel",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/protecting-the-kernel_security-hardening"
         }
-      ]
+      ],
+      "verification": {
+        "state": "structured",
+        "scope": "visible_kernel",
+        "review_status": "unreviewed",
+        "basis": "Transcribed from the existing CME Guard proof-of-concept checker; independent product review is pending.",
+        "target_inputs": [],
+        "checks": [
+          {
+            "id": "kernel-kexec-load-disabled",
+            "probe": {
+              "type": "linux_sysctl",
+              "key": "kernel.kexec_load_disabled"
+            },
+            "enabled": {
+              "values": [
+                "1"
+              ]
+            },
+            "otherwise": "unknown",
+            "disabled": {
+              "values": [
+                "0"
+              ]
+            }
+          }
+        ],
+        "aggregation": "all",
+        "limitations": [
+          "Checks current values visible in the executing kernel namespace; container and host scope can differ.",
+          "Does not establish persistence, the actual owning configuration, workload compatibility, or CVE-specific mitigation."
+        ]
+      }
     }
   ],
   "scf_identifiers": [

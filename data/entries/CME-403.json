@@ -85,7 +85,7 @@
       "defaultStatus": "applicable"
     }
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "crypto-policies-tls13",
       "name": "RHEL crypto-policies TLS 1.3 minimum enforcement",
@@ -115,7 +115,11 @@
           "source": "RHEL 9 — Using system-wide cryptographic policies",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/using-the-system-wide-cryptographic-policies_security-hardening"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "nginx-tls13-only",
@@ -145,7 +149,11 @@
           "source": "nginx — ssl_protocols directive",
           "url": "https://nginx.org/en/docs/http/ngx_http_ssl_module.html#ssl_protocols"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "windows-schannel-tls13",
@@ -184,7 +192,11 @@
           "source": "Microsoft — TLS registry settings",
           "url": "https://learn.microsoft.com/en-us/windows-server/security/tls/tls-registry-settings"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

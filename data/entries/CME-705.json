@@ -47,7 +47,7 @@
     "Kubernetes",
     "OpenShift"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "kubernetes-drop-all-capabilities",
       "name": "Kubernetes drop ALL capabilities with minimal add-back",
@@ -81,7 +81,11 @@
           "source": "Kubernetes — Set capabilities for a Container",
           "url": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-capabilities-for-a-container"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "podman-cap-drop-all",
@@ -116,7 +120,11 @@
           "source": "RHEL 9 — Building, running, and managing Linux containers",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/building_running_and_managing_containers/index"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

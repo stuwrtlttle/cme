@@ -155,13 +155,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">rhel</span>
           <span class="remediation-name">Enable FIPS 140-3 mode via fips-mode-setup</span>
         </div>
+        
+        <p>Mitigation verification: <strong>structured</strong> (unreviewed)</p>
+        
         <pre class="remediation-commands"><code>
 fips-mode-setup --enable
 systemctl reboot</code></pre>
@@ -172,6 +175,9 @@ systemctl reboot</code></pre>
           <span class="remediation-platform">windows</span>
           <span class="remediation-name">Enable FIPS algorithm policy via registry</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 Set-ItemProperty -Path &#39;HKLM:\SYSTEM\CurrentControlSet\Control\Lsa\FIPSAlgorithmPolicy&#39; -Name &#39;Enabled&#39; -Value 1 -Type DWord
 Restart-Computer -Force</code></pre>
@@ -317,7 +323,7 @@ Restart-Computer -Force</code></pre>
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

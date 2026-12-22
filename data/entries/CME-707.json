@@ -52,7 +52,7 @@
     "Ubuntu 24.04",
     "Kubernetes"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "systemd-no-new-privileges",
       "name": "systemd drop-in with NoNewPrivileges=yes",
@@ -100,7 +100,49 @@
           "source": "RHEL 9 — Configuring systemd unit files",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_systemd_unit_files_to_customize_and_optimize_your_system/assembly_working-with-systemd-unit-files_working-with-systemd"
         }
-      ]
+      ],
+      "verification": {
+        "state": "structured",
+        "scope": "service",
+        "review_status": "unreviewed",
+        "basis": "systemd exposes NoNewPrivileges via 'systemctl show -p NoNewPrivileges'; yes sets the kernel no_new_privs bit so the service and its children cannot gain privileges through setuid/setgid or file capabilities. Per systemd.exec(5). Independent product review pending.",
+        "target_inputs": [
+          {
+            "name": "service",
+            "kind": "service",
+            "required": true,
+            "description": "The systemd service unit whose NoNewPrivileges setting is being verified."
+          }
+        ],
+        "checks": [
+          {
+            "id": "systemd-nonewprivileges",
+            "probe": {
+              "type": "systemd_property",
+              "property": "NoNewPrivileges",
+              "target_input": "service"
+            },
+            "enabled": {
+              "values": [
+                "yes"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "no",
+                ""
+              ]
+            },
+            "otherwise": "unknown"
+          }
+        ],
+        "aggregation": "all",
+        "limitations": [
+          "Reflects the unit's loaded NoNewPrivileges directive only; it does not prove the running process has the no_new_privs bit set if the unit changed since start.",
+          "Requires a target service to be selected; it is not a host-global check.",
+          "Does not establish any CVE-specific mitigation."
+        ]
+      }
     }
   ],
   "scf_identifiers": [

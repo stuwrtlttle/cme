@@ -145,13 +145,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">nginx Origin header allowlist with map-based rejection</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 printf &#39;map $http_origin $cors_allowed {
     default 0;
@@ -181,6 +184,9 @@ nginx -s reload</code></pre>
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">Apache httpd Origin header enforcement via SetEnvIf and Require</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 printf &#39;&lt;IfModule mod_setenvif.c&gt;
     SetEnvIf Origin &#34;^https://&lt;trusted_origin&gt;$&#34; ORIGIN_OK=1
@@ -205,6 +211,9 @@ apachectl graceful</code></pre>
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">HAProxy Origin header ACL with deny on mismatch</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 printf &#39;\n# CME-915: Cross-Origin Request Restriction\nacl is_state_changing method POST PUT DELETE PATCH\nacl origin_present req.hdr(Origin) -m found\nacl origin_allowed req.hdr(Origin) -m str https://&lt;trusted_origin&gt; https://&lt;trusted_origin_2&gt;\nhttp-request deny deny_status 403 if is_state_changing origin_present !origin_allowed\n&#39; &gt;&gt; /etc/haproxy/haproxy.cfg
 haproxy -c -f /etc/haproxy/haproxy.cfg
@@ -288,7 +297,7 @@ systemctl reload haproxy</code></pre>
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

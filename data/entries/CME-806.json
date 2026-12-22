@@ -59,7 +59,7 @@
     "Windows 10",
     "Windows 11"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "sshd-gssapi-keytab",
       "name": "SSH GSSAPI authentication with host keytab enforcement",
@@ -92,7 +92,11 @@
           "source": "RHEL 9 — Using Kerberos",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_authentication_and_authorization_in_rhel/using-kerberos_configuring-authentication-and-authorization-in-rhel"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "ipa-client-enroll",
@@ -135,7 +139,11 @@
           "source": "RHEL 9 — Configuring Kerberos authentication in IdM",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_authentication_and_authorization_in_rhel/configuring-kerberos-with-idm_configuring-authentication-and-authorization-in-rhel"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

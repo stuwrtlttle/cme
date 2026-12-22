@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "links": [
+    {
+      "cve_id": "CVE-2024-21626",
+      "cme_id": "CME-301",
+      "type": "curated_vendor_advisory",
+      "summary": "Red Hat's advisory describes SELinux targeted enforcing mode as a mitigation for container processes on RHEL and OpenShift.",
+      "conditions": "Vendor guidance is for RHEL/OpenShift targeted policy. Fedora applicability, the actual container domain, policy, labels, and exposure are not established by this mapping or by enforcing mode alone.",
+      "source": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2024-21626.json",
+      "source_checked_at": "2026-12-21",
+      "review_status": "Proof-of-concept mapping based on the vendor advisory; not independently reviewed and not automatically refreshed."
+    }
+  ]
+}

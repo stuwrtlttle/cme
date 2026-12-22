@@ -183,13 +183,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">any</span>
           <span class="remediation-name">Java XML parser XXE hardening (DocumentBuilderFactory / SAXParserFactory)</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 cat &gt; &lt;app_source&gt;/src/main/java/com/example/SecureXmlParser.java &lt;&lt; &#39;JAVA&#39;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -216,6 +219,9 @@ JAVA</code></pre>
           <span class="remediation-platform">any</span>
           <span class="remediation-name">Python XML parsing via defusedxml (drop-in safe replacement)</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 pip install defusedxml
 find &lt;app_source&gt;/ -name &#39;*.py&#39; -exec sed -i &#39;s/from xml\.etree import ElementTree/import defusedxml.ElementTree as ElementTree/g; s/import xml\.etree\.ElementTree/import defusedxml.ElementTree/g; s/from xml\.sax /from defusedxml.sax /g&#39; {} +</code></pre>
@@ -226,6 +232,9 @@ find &lt;app_source&gt;/ -name &#39;*.py&#39; -exec sed -i &#39;s/from xml\.etre
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">ModSecurity WAF rule to block XXE payloads at the reverse proxy</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 printf &#39;SecRule REQUEST_BODY &#34;&lt;!DOCTYPE[^&gt;]*(?:ENTITY|SYSTEM|PUBLIC)&#34; &#34;id:1317001,phase:2,deny,status:403,log,msg:XXE attempt blocked by CME-1317,severity:CRITICAL&#34;
 SecRule REQUEST_BODY &#34;&lt;!\[CDATA\[&#34; &#34;id:1317002,phase:2,deny,status:403,log,msg:CDATA injection blocked by CME-1317,severity:CRITICAL,chain&#34;
@@ -311,7 +320,7 @@ apachectl configtest &amp;&amp; apachectl graceful || { nginx -t &amp;&amp; ngin
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

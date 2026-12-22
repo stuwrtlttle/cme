@@ -45,7 +45,7 @@
     "Kubernetes 1.25+",
     "OpenShift 4.12+"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "k8s-audit-policy",
       "name": "Kubernetes API server audit policy for security-relevant events",
@@ -83,7 +83,11 @@
           "source": "Kubernetes — Auditing",
           "url": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "openshift-audit-profile",
@@ -106,7 +110,11 @@
           "source": "OpenShift — Configuring the audit log policy",
           "url": "https://docs.openshift.com/container-platform/latest/security/audit-log-policy-config.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

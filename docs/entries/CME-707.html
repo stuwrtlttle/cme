@@ -139,13 +139,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">systemd drop-in with NoNewPrivileges=yes</span>
         </div>
+        
+        <p>Mitigation verification: <strong>structured</strong> (unreviewed)</p>
+        
         <pre class="remediation-commands"><code>
 mkdir -p /etc/systemd/system/&lt;service&gt;.service.d
 printf &#39;[Service]\nNoNewPrivileges=yes\n&#39; &gt; /etc/systemd/system/&lt;service&gt;.service.d/no-new-privileges.conf
@@ -236,7 +239,7 @@ systemctl restart &lt;service&gt;</code></pre>
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

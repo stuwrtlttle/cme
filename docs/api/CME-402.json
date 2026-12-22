@@ -70,7 +70,7 @@
     "Windows Server 2019",
     "Windows Server 2022"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "fips-mode-setup-enable",
       "name": "Enable FIPS 140-3 mode via fips-mode-setup",
@@ -99,7 +99,39 @@
           "source": "RHEL 9 — Switching the system to FIPS mode",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/switching-rhel-to-fips-mode_security-hardening"
         }
-      ]
+      ],
+      "verification": {
+        "state": "structured",
+        "scope": "visible_kernel",
+        "review_status": "unreviewed",
+        "basis": "The kernel exposes its runtime FIPS state at crypto.fips_enabled (/proc/sys/crypto/fips_enabled); 1 indicates the FIPS kernel mode is active. Per RHEL security documentation. Independent product review pending.",
+        "target_inputs": [],
+        "checks": [
+          {
+            "id": "crypto-fips-enabled",
+            "probe": {
+              "type": "linux_sysctl",
+              "key": "crypto.fips_enabled"
+            },
+            "enabled": {
+              "values": [
+                "1"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "0"
+              ]
+            },
+            "otherwise": "unknown"
+          }
+        ],
+        "aggregation": "all",
+        "limitations": [
+          "Reflects the kernel runtime FIPS flag only; it does not confirm fips-mode-setup completion, the fips=1 kernel command-line argument, the system-wide crypto policy, or that the OpenSSL FIPS provider is loaded.",
+          "Does not establish userspace library compliance or any CVE-specific mitigation."
+        ]
+      }
     },
     {
       "id": "windows-fips-policy",
@@ -129,7 +161,11 @@
           "source": "Microsoft — FIPS 140 validation",
           "url": "https://learn.microsoft.com/en-us/windows/security/security-foundations/certification/fips-140-validation"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

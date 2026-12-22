@@ -59,7 +59,7 @@
   "platforms": [
     "Any"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "nginx-traversal-block",
       "name": "nginx location-based path traversal blocking",
@@ -99,7 +99,11 @@
           "source": "nginx Security Controls",
           "url": "https://docs.nginx.com/nginx/admin-guide/security-controls/"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "httpd-traversal-rewrite",
@@ -140,7 +144,11 @@
           "source": "Apache mod_rewrite Reference",
           "url": "https://httpd.apache.org/docs/2.4/mod/mod_rewrite.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

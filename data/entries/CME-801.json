@@ -52,7 +52,7 @@
   "platforms": [
     "Any"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "pam-totp-google-authenticator",
       "name": "PAM TOTP via google-authenticator module",
@@ -101,7 +101,11 @@
           "source": "google-authenticator-libpam — GitHub",
           "url": "https://github.com/google/google-authenticator-libpam"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "pam-fido2-u2f",
@@ -136,7 +140,11 @@
           "source": "RHEL 9 — Configuring smart card authentication",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/managing_smart_card_authentication/index"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

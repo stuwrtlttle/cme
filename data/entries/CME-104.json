@@ -42,7 +42,7 @@
     "Ubuntu 24.04",
     "SLES 15"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "grub-kaslr-enable",
       "name": "Ensure KASLR is active by removing nokaslr from GRUB boot parameters",
@@ -75,7 +75,11 @@
           "source": "Kernel.org — KASLR documentation",
           "url": "https://www.kernel.org/doc/html/latest/admin-guide/kernel-parameters.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

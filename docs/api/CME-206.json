@@ -75,7 +75,7 @@
       "defaultStatus": "applicable"
     }
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "default-deny-networkpolicy",
       "name": "default-deny ingress and egress NetworkPolicy with per-service allowlisting",
@@ -125,7 +125,11 @@
           "source": "Kubernetes — Declare Network Policy",
           "url": "https://kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

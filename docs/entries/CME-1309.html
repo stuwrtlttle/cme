@@ -200,13 +200,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">windows</span>
           <span class="remediation-name">PowerShell Constrained Language Mode and AllSigned execution policy</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 Set-ExecutionPolicy -ExecutionPolicy AllSigned -Scope LocalMachine -Force
 [Environment]::SetEnvironmentVariable(&#39;__PSLockdownPolicy&#39;, &#39;4&#39;, &#39;Machine&#39;)</code></pre>
@@ -289,7 +292,7 @@ Set-ExecutionPolicy -ExecutionPolicy AllSigned -Scope LocalMachine -Force
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

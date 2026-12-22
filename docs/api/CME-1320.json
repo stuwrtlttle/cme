@@ -100,7 +100,7 @@
       }
     ]
   },
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "rpm-build-macros",
       "name": "RPM global build macros with format-security enforcement",
@@ -126,7 +126,11 @@
           "source": "Fedora Packaging Guidelines — Compiler Flags",
           "url": "https://docs.fedoraproject.org/en-US/packaging-guidelines/#_compiler_flags"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "gcc-specs-override",
@@ -168,7 +172,11 @@
           "url": "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html",
           "section": "-Wformat-security"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "cmake-compile-options",
@@ -191,7 +199,11 @@
           "source": "CMake Documentation — add_compile_options",
           "url": "https://cmake.org/cmake/help/latest/command/add_compile_options.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "references": [

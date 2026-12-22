@@ -48,7 +48,7 @@
     "Kubernetes",
     "OpenShift"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "kubernetes-seccomp-runtimedefault",
       "name": "Kubernetes Pod seccomp RuntimeDefault profile",
@@ -82,7 +82,11 @@
           "source": "Kubernetes — Pod Security Standards",
           "url": "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "podman-seccomp-default",
@@ -117,7 +121,11 @@
           "source": "RHEL 9 — Building, running, and managing containers",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/building_running_and_managing_containers/index"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

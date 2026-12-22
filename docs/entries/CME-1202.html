@@ -126,13 +126,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">Daily systemd backup timer with SHA-256 integrity verification</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 printf &#39;#!/bin/bash\nset -euo pipefail\nBACKUP_SRC=&#34;&lt;backup_source&gt;&#34;\nBACKUP_DEST=&#34;&lt;backup_dest&gt;&#34;\nTIMESTAMP=$(date +%%Y%%m%%d-%%H%%M%%S)\nARCHIVE=&#34;${BACKUP_DEST}/backup-${TIMESTAMP}.tar.gz&#34;\nmkdir -p &#34;${BACKUP_DEST}&#34;\ntar czf &#34;${ARCHIVE}&#34; -C &#34;$(dirname &#34;${BACKUP_SRC}&#34;)&#34; &#34;$(basename &#34;${BACKUP_SRC}&#34;)&#34;\nsha256sum &#34;${ARCHIVE}&#34; &gt; &#34;${ARCHIVE}.sha256&#34;\nfind &#34;${BACKUP_DEST}&#34; -name &#34;backup-*.tar.gz&#34; -mtime +30 -delete\nfind &#34;${BACKUP_DEST}&#34; -name &#34;backup-*.tar.gz.sha256&#34; -mtime +30 -delete\n&#39; &gt; /usr/local/bin/cme-1202-backup.sh &amp;&amp; chmod 755 /usr/local/bin/cme-1202-backup.sh
 printf &#39;[Unit]\nDescription=CME-1202 Automated Backup with Integrity Verification\n\n[Service]\nType=oneshot\nExecStart=/usr/local/bin/cme-1202-backup.sh\n&#39; &gt; /etc/systemd/system/cme-backup.service
@@ -219,7 +222,7 @@ systemctl daemon-reload &amp;&amp; systemctl enable --now cme-backup.timer</code
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

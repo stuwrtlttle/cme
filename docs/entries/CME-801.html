@@ -163,13 +163,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">PAM TOTP via google-authenticator module</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 dnf install -y google-authenticator || apt install -y libpam-google-authenticator
 grep -q &#39;pam_google_authenticator&#39; /etc/pam.d/system-auth 2&gt;/dev/null || sed -i &#39;/^auth.*pam_unix/a auth       required     pam_google_authenticator.so nullok&#39; /etc/pam.d/system-auth
@@ -182,6 +185,9 @@ systemctl restart sshd</code></pre>
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">PAM FIDO2/U2F via pam_u2f module</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 dnf install -y pam-u2f || apt install -y libpam-u2f
 grep -q &#39;pam_u2f&#39; /etc/pam.d/system-auth 2&gt;/dev/null || sed -i &#39;/^auth.*pam_unix/a auth       required     pam_u2f.so&#39; /etc/pam.d/system-auth</code></pre>
@@ -287,7 +293,7 @@ grep -q &#39;pam_u2f&#39; /etc/pam.d/system-auth 2&gt;/dev/null || sed -i &#39;/
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

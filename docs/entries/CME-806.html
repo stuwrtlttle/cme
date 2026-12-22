@@ -160,13 +160,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">SSH GSSAPI authentication with host keytab enforcement</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 printf &#39;GSSAPIAuthentication yes
 GSSAPICleanupCredentials yes
@@ -181,6 +184,9 @@ systemctl restart sshd</code></pre>
           <span class="remediation-platform">rhel</span>
           <span class="remediation-name">FreeIPA/IdM client enrollment with Kerberos and SSSD</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 dnf install -y ipa-client
 ipa-client-install --domain=&lt;ipa_domain&gt; --server=&lt;ipa_server&gt; --mkhomedir --enable-dns-updates --unattended
@@ -336,7 +342,7 @@ ChallengeResponseAuthentication no
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

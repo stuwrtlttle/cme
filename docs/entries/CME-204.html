@@ -123,13 +123,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">WireGuard encrypted tunnel via wg-quick</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 dnf install -y wireguard-tools
 umask 077 &amp;&amp; mkdir -p /etc/wireguard &amp;&amp; wg genkey | tee /etc/wireguard/privatekey | wg pubkey &gt; /etc/wireguard/publickey
@@ -233,7 +236,7 @@ systemctl enable --now wg-quick@wg0</code></pre>
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

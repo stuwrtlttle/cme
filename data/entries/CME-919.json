@@ -59,7 +59,7 @@
   "platforms": [
     "Any"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "chromium-jitless-policy",
       "name": "Chromium/Chrome JIT disabling via managed policy",
@@ -93,7 +93,11 @@
           "source": "V8 — JIT-less V8",
           "url": "https://v8.dev/blog/jitless"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "firefox-jit-disable",
@@ -124,7 +128,11 @@
           "source": "Mozilla — Customizing Firefox using AutoConfig",
           "url": "https://support.mozilla.org/en-US/kb/customizing-firefox-using-autoconfig"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "windows-gpo-jit-disable",
@@ -159,7 +167,11 @@
           "source": "Google — Chrome enterprise policies",
           "url": "https://chromeenterprise.google/policies/#JITDisabled"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

@@ -164,13 +164,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">any</span>
           <span class="remediation-name">JVM-wide deserialization filter via jdk.serialFilter</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 printf &#39;jdk.serialFilter=!*;java.base/*;java.lang.*;java.util.*;java.io.Serializable;&lt;allowed.package.*&gt;\n&#39; &gt;&gt; $(java -XshowSettings:property 2&gt;&amp;1 | grep java.home | awk &#39;{print $3}&#39;)/conf/security/java.security
 java -XshowSettings 2&gt;&amp;1 | grep -i serialFilter</code></pre>
@@ -181,6 +184,9 @@ java -XshowSettings 2&gt;&amp;1 | grep -i serialFilter</code></pre>
           <span class="remediation-platform">any</span>
           <span class="remediation-name">Python YAML safe_load enforcement via site-wide import hook</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 printf &#39;import yaml\n_orig_load = yaml.load\ndef _safe_load(data, Loader=None, **kw):\n    if Loader is None:\n        Loader = yaml.SafeLoader\n    return _orig_load(data, Loader=Loader, **kw)\nyaml.load = _safe_load\n&#39; &gt; $(python3 -c &#39;import site; print(site.getusersitepackages())&#39;)/usercustomize.py</code></pre>
       </div>
@@ -262,7 +268,7 @@ printf &#39;import yaml\n_orig_load = yaml.load\ndef _safe_load(data, Loader=Non
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

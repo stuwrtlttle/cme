@@ -71,7 +71,7 @@
   "platforms": [
     "Any"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "java-xxe-prevention",
       "name": "Java XML parser XXE hardening (DocumentBuilderFactory / SAXParserFactory)",
@@ -93,7 +93,11 @@
           "source": "OWASP XXE Prevention Cheat Sheet — Java",
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html#java"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "python-defusedxml",
@@ -127,7 +131,11 @@
           "source": "OWASP XXE Prevention Cheat Sheet — Python",
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html#python"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "modsecurity-xxe-block",
@@ -157,7 +165,11 @@
           "source": "OWASP ModSecurity Core Rule Set — XXE rules",
           "url": "https://coreruleset.org/docs/"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

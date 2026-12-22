@@ -14,21 +14,27 @@
       "from": "L",
       "to": "H",
       "rationale": "Direct code execution via the scripting engine is blocked; exploitation requires discovering a sandbox bypass or an unrestricted evaluation path, which demands vulnerability-specific research rather than trivial payload submission",
-      "conditions": ["For the 'disable' posture this shift is deterministic; for the 'sandbox' posture it is conditional on the sandbox having no known bypass — Groovy sandboxes in particular have had recurring bypasses"]
+      "conditions": [
+        "For the 'disable' posture this shift is deterministic; for the 'sandbox' posture it is conditional on the sandbox having no known bypass — Groovy sandboxes in particular have had recurring bypasses"
+      ]
     },
     {
       "metric": "I",
       "from": "H",
       "to": "L",
       "rationale": "Sandboxed script engine cannot invoke arbitrary system commands, modify files, or alter application state outside the permitted API surface; integrity impact is confined to the script's authorized scope",
-      "conditions": ["Conditional on sandbox robustness — a single sandbox bypass restores full code execution and H integrity impact"]
+      "conditions": [
+        "Conditional on sandbox robustness — a single sandbox bypass restores full code execution and H integrity impact"
+      ]
     },
     {
       "metric": "C",
       "from": "H",
       "to": "L",
       "rationale": "Script engine cannot read arbitrary files, access credentials, or exfiltrate data from the host; information disclosure is limited to data the script is explicitly permitted to access",
-      "conditions": ["Conditional on sandbox robustness — a single sandbox bypass restores full filesystem and credential read access"]
+      "conditions": [
+        "Conditional on sandbox robustness — a single sandbox bypass restores full filesystem and credential read access"
+      ]
     }
   ],
   "cwe_relationships": [
@@ -82,7 +88,7 @@
       }
     ]
   },
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "powershell-constrained-language",
       "name": "PowerShell Constrained Language Mode and AllSigned execution policy",
@@ -116,7 +122,11 @@
           "source": "Microsoft — Set-ExecutionPolicy",
           "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/set-executionpolicy"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

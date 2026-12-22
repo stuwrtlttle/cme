@@ -69,7 +69,7 @@
     "Podman",
     "Docker"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "kubernetes-readonly-rootfs",
       "name": "Kubernetes readOnlyRootFilesystem with tmpfs for writable paths",
@@ -111,7 +111,11 @@
           "source": "Kubernetes — Configure a Security Context for a Pod or Container",
           "url": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "podman-read-only",
@@ -146,7 +150,11 @@
           "source": "Red Hat — Building, running, and managing containers (Quadlet)",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/building_running_and_managing_containers/index"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

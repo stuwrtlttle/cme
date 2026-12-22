@@ -76,7 +76,7 @@
       "defaultStatus": "applicable"
     }
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "linux-password-aging",
       "name": "Linux password aging via /etc/login.defs and chage",
@@ -125,7 +125,11 @@
           "source": "chage(1) man page",
           "url": "https://man7.org/linux/man-pages/man1/chage.1.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "windows-password-policy",
@@ -152,7 +156,11 @@
           "source": "Microsoft Security Baselines — Account Policies",
           "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-security-baselines"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

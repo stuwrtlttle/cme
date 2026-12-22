@@ -130,13 +130,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">kubernetes</span>
           <span class="remediation-name">Kubernetes drop ALL capabilities with minimal add-back</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 kubectl patch deployment &lt;deployment&gt; -n &lt;namespace&gt; --type=json -p &#39;[{&#34;op&#34;:&#34;add&#34;,&#34;path&#34;:&#34;/spec/template/spec/containers/0/securityContext/capabilities&#34;,&#34;value&#34;:{&#34;drop&#34;:[&#34;ALL&#34;],&#34;add&#34;:[&#34;NET_BIND_SERVICE&#34;]}}]&#39;
 kubectl label namespace &lt;namespace&gt; pod-security.kubernetes.io/enforce=restricted --overwrite</code></pre>
@@ -147,6 +150,9 @@ kubectl label namespace &lt;namespace&gt; pod-security.kubernetes.io/enforce=res
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">Podman/Docker drop ALL capabilities</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 podman run --cap-drop ALL --cap-add NET_BIND_SERVICE &lt;image&gt;
 printf &#39;[containers]\ndefault_capabilities = []\n&#39; &gt; /etc/containers/containers.conf.d/cme-705-drop-caps.conf</code></pre>
@@ -233,7 +239,7 @@ printf &#39;[containers]\ndefault_capabilities = []\n&#39; &gt; /etc/containers/
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

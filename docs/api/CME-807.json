@@ -55,7 +55,7 @@
   "platforms": [
     "Any"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "sshd-session-timeout",
       "name": "SSH and shell idle session timeout via sshd drop-in and TMOUT",
@@ -96,7 +96,11 @@
           "source": "sshd_config(5) — ClientAliveInterval",
           "url": "https://man.openbsd.org/sshd_config#ClientAliveInterval"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "windows-inactivity-timeout",
@@ -119,7 +123,11 @@
           "source": "Microsoft — Interactive logon: Machine inactivity limit",
           "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/interactive-logon-machine-inactivity-limit"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

@@ -56,7 +56,7 @@
     "Kubernetes 1.25+",
     "OpenShift 4.12+"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "kyverno-block-privileged",
       "name": "Kyverno ClusterPolicy blocking privileged containers",
@@ -97,7 +97,11 @@
           "source": "Kyverno — Disallow Privileged Containers Policy",
           "url": "https://kyverno.io/policies/pod-security/baseline/disallow-privileged-containers/disallow-privileged-containers/"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "openshift-scc",
@@ -139,7 +143,11 @@
           "source": "OpenShift — Default SCCs",
           "url": "https://docs.openshift.com/container-platform/4.14/authentication/managing-security-context-constraints.html#default-sccs_configuring-internal-oauth"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

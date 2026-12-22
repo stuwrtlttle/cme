@@ -41,7 +41,7 @@
     "RHEL 8",
     "Ubuntu 24.04"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "aide-setup",
       "name": "AIDE file integrity monitoring with systemd timer",
@@ -82,7 +82,11 @@
           "source": "CIS RHEL 9 Benchmark — 1.3 Filesystem Integrity Checking",
           "url": "https://www.cisecurity.org/benchmark/red_hat_linux"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

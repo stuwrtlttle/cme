@@ -53,7 +53,7 @@
     "Windows Server 2019",
     "Windows Server 2022"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "windows-quoted-service-paths",
       "name": "Quote unquoted Windows service executable paths via registry",
@@ -93,7 +93,11 @@
           "source": "CWE-428 — Unquoted Search Path or Element",
           "url": "https://cwe.mitre.org/data/definitions/428.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

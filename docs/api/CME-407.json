@@ -64,7 +64,7 @@
       "defaultStatus": "applicable"
     }
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "luks-encrypt-partition",
       "name": "LUKS2 full-disk encryption via cryptsetup",
@@ -120,7 +120,11 @@
           "source": "cryptsetup(8) man page",
           "url": "https://man7.org/linux/man-pages/man8/cryptsetup.8.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "bitlocker-enable",
@@ -147,7 +151,11 @@
           "source": "Microsoft — Enable-BitLocker cmdlet",
           "url": "https://learn.microsoft.com/en-us/powershell/module/bitlocker/enable-bitlocker"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

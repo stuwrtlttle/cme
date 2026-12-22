@@ -162,13 +162,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">PostgreSQL dedicated application user with DML-only grants</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 psql -h localhost -U postgres -c &#34;DO \$\$ BEGIN IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = &#39;&lt;app_user&gt;&#39;) THEN CREATE USER &lt;app_user&gt; WITH PASSWORD &#39;&lt;password&gt;&#39; NOSUPERUSER NOCREATEDB NOCREATEROLE; END IF; END \$\$;&#34;
 psql -h localhost -U postgres -d &lt;database&gt; -c &#34;GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA &lt;schema&gt; TO &lt;app_user&gt;; ALTER DEFAULT PRIVILEGES IN SCHEMA &lt;schema&gt; GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO &lt;app_user&gt;;&#34;
@@ -180,6 +183,9 @@ psql -h localhost -U postgres -d &lt;database&gt; -c &#34;REVOKE CREATE ON SCHEM
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">MySQL dedicated application user with DML-only grants</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 mysql -u root -e &#34;CREATE USER IF NOT EXISTS &#39;&lt;app_user&gt;&#39;@&#39;localhost&#39; IDENTIFIED BY &#39;&lt;password&gt;&#39;;&#34;
 mysql -u root -e &#34;GRANT SELECT, INSERT, UPDATE, DELETE ON &lt;database&gt;.* TO &#39;&lt;app_user&gt;&#39;@&#39;localhost&#39;;&#34;
@@ -267,7 +273,7 @@ mysql -u root -e &#34;FLUSH PRIVILEGES;&#34;</code></pre>
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

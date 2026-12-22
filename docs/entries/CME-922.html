@@ -157,13 +157,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">Strip/override client-supplied trust headers at the nginx reverse proxy</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 install -d /etc/nginx/snippets &amp;&amp; printf &#39;proxy_set_header X-Forwarded-For $remote_addr;\nproxy_set_header X-Real-IP $remote_addr;\nproxy_set_header X-Forwarded-Host $host;\nproxy_set_header X-Original-URL &#34;&#34;;\nproxy_set_header X-Rewrite-URL &#34;&#34;;\n&#39; &gt; /etc/nginx/snippets/cme-922-trusted-headers.conf
 grep -q &#39;cme-922-trusted-headers.conf&#39; &lt;proxy_vhost_conf&gt; || sed -i &#39;/location .* {/a \    include snippets/cme-922-trusted-headers.conf;&#39; &lt;proxy_vhost_conf&gt;
@@ -176,6 +179,9 @@ systemctl reload nginx</code></pre>
           <span class="remediation-platform">kubernetes</span>
           <span class="remediation-name">Clear client-supplied trust headers at the Kubernetes/OpenShift ingress</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 kubectl annotate ingress &lt;ingress&gt; -n &lt;namespace&gt; --overwrite &#39;nginx.ingress.kubernetes.io/configuration-snippet=more_clear_input_headers &#34;X-Forwarded-For&#34; &#34;X-Real-IP&#34; &#34;X-Original-URL&#34; &#34;X-Rewrite-URL&#34;;&#39;
 kubectl get configmap -n &lt;ingress_ns&gt; &lt;controller_configmap&gt; -o jsonpath=&#39;{.data.allow-snippet-annotations}&#39; | grep -q true || kubectl patch configmap &lt;controller_configmap&gt; -n &lt;ingress_ns&gt; --type merge -p &#39;{&#34;data&#34;:{&#34;allow-snippet-annotations&#34;:&#34;true&#34;}}&#39;</code></pre>
@@ -280,7 +286,7 @@ kubectl get configmap -n &lt;ingress_ns&gt; &lt;controller_configmap&gt; -o json
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

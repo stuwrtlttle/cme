@@ -52,7 +52,7 @@
       }
     ]
   },
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "nginx-cors-allowlist",
       "name": "nginx CORS origin allowlist via map and conditional headers",
@@ -92,7 +92,11 @@
           "source": "MDN — Cross-Origin Resource Sharing (CORS)",
           "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "apache-cors-allowlist",
@@ -133,7 +137,11 @@
           "source": "MDN — Cross-Origin Resource Sharing (CORS)",
           "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

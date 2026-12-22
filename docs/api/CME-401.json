@@ -50,7 +50,7 @@
     "Fedora",
     "CentOS Stream"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "crypto-policies-future",
       "name": "Set system-wide crypto policy to FUTURE via update-crypto-policies",
@@ -83,7 +83,11 @@
           "source": "RHEL 9 — Switching the system-wide crypto policy to FUTURE",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/switching-the-system-wide-cryptographic-policy-to-mode-compatible-with-earlier-releases_using-the-system-wide-cryptographic-policies"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

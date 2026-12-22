@@ -52,7 +52,7 @@
     "Fedora",
     "SLES 15"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "firewalld-zone-restrict",
       "name": "firewalld zone-based service restriction",
@@ -109,7 +109,11 @@
           "source": "RHEL 9 Security Hardening — Controlling network traffic using firewalld",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/using-firewalls_security-hardening"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "nftables-restrict",
@@ -160,7 +164,11 @@
           "source": "nftables wiki — Simple ruleset for a server",
           "url": "https://wiki.nftables.org/wiki-nftables/index.php/Simple_ruleset_for_a_server"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

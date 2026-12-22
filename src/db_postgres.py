@@ -149,6 +149,7 @@ _CREATE_TABLES = """
         precondition    TEXT,
         verify          TEXT,
         references_json TEXT,
+        verification_json TEXT,
         variant_order   INTEGER NOT NULL DEFAULT 0
     );
 
@@ -198,6 +199,7 @@ def init_db(conn: psycopg.Connection) -> None:
         "ALTER TABLE cme_entries ADD COLUMN IF NOT EXISTS effect_mode TEXT",
         "ALTER TABLE cme_entries ADD COLUMN IF NOT EXISTS evidence_state TEXT",
         "ALTER TABLE cme_entries ADD COLUMN IF NOT EXISTS efficacy_json TEXT",
+        "ALTER TABLE remediation_variants ADD COLUMN IF NOT EXISTS verification_json TEXT",
     ):
         conn.execute(statement)
     conn.execute(
@@ -248,6 +250,8 @@ def insert_function(conn: psycopg.Connection, function_id: str, func: dict) -> N
 
 
 def insert_entry(conn: psycopg.Connection, entry: dict) -> None:
+    if "known_mitigations" in entry and "remediation" in entry:
+        raise ValueError("Entry cannot contain both known_mitigations and the legacy remediation field")
     conn.execute(
         """INSERT INTO cme_entries
            (cme_id, control_name, description, tactic, category, category_id,
@@ -369,12 +373,12 @@ def insert_entry(conn: psycopg.Connection, entry: dict) -> None:
              "url": ref.get("url"), "section": ref.get("section")},
         )
 
-    for vi, variant in enumerate(entry.get("remediation", [])):
+    for vi, variant in enumerate(entry.get("known_mitigations", entry.get("remediation", []))):
         row = conn.execute(
             """INSERT INTO remediation_variants
-               (cme_id, variant_id, name, platform, precondition, verify, references_json, variant_order)
+               (cme_id, variant_id, name, platform, precondition, verify, references_json, verification_json, variant_order)
                VALUES (%(cme_id)s, %(variant_id)s, %(name)s, %(platform)s, %(precondition)s,
-                       %(verify)s, %(references_json)s, %(variant_order)s)
+                       %(verify)s, %(references_json)s, %(verification_json)s, %(variant_order)s)
                RETURNING id""",
             {
                 "cme_id": entry["cme_id"], "variant_id": variant["id"],
@@ -382,6 +386,7 @@ def insert_entry(conn: psycopg.Connection, entry: dict) -> None:
                 "precondition": variant.get("precondition"),
                 "verify": variant.get("verify"),
                 "references_json": json.dumps(variant["references"]) if variant.get("references") else None,
+                "verification_json": json.dumps(variant["verification"]) if variant.get("verification") else None,
                 "variant_order": vi,
             },
         ).fetchone()
@@ -666,7 +671,7 @@ def _hydrate_batch(conn: psycopg.Connection, entries: list[dict]) -> list[dict]:
 
     variants_by_id: dict[str, list] = defaultdict(list)
     variant_rows = conn.execute(
-        """SELECT id, cme_id, variant_id, name, platform, precondition, verify, references_json, variant_order
+        """SELECT id, cme_id, variant_id, name, platform, precondition, verify, references_json, verification_json, variant_order
            FROM remediation_variants WHERE cme_id = ANY(%(ids)s)
            ORDER BY cme_id, variant_order""",
         {"ids": cme_ids},
@@ -697,6 +702,8 @@ def _hydrate_batch(conn: psycopg.Connection, entries: list[dict]) -> list[dict]:
             variant["verify"] = vr["verify"]
         if vr["references_json"]:
             variant["references"] = json.loads(vr["references_json"])
+        if vr["verification_json"]:
+            variant["verification"] = json.loads(vr["verification_json"])
         variants_by_id[vr["cme_id"]].append(variant)
 
     relationships_by_id: dict[str, list] = defaultdict(list)
@@ -767,6 +774,6 @@ def _hydrate_batch(conn: psycopg.Connection, entries: list[dict]) -> list[dict]:
 
         rem = variants_by_id.get(cme_id, [])
         if rem:
-            entry["remediation"] = rem
+            entry["known_mitigations"] = rem
 
     return entries

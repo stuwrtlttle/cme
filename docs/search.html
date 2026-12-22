@@ -1432,6 +1432,16 @@
     <div class="sr-desc">Enforce explicit validation and sanitization at every architectural trust boundary — points where data crosses from a less-trusted context into a more...</div>
   </li>
   
+  <li data-search="cme-1322 bounded decompression (output size and ratio limits) enforces hard limits on decompression operations to prevent compression-bomb (data-amplification) denial-of-service, where a small highly-compressed input expands to an output large enough to exhaust memory, disk, or cpu. the control has four elements: (1) a maximum decompressed output-size cap that aborts the operation once the byte budget is exceeded; (2) a compression-ratio cap that aborts when output/input exceeds a safe threshold (e.g. 100:1), catching bombs that stay under an absolute size limit; (3) incremental enforcement during streaming decompression — the cap is checked as bytes are produced, never decompress-then-measure, so memory is never allocated past the budget; and (4) nesting/recursion-depth limits for nested archives (zip-in-zip, multi-layer gzip). it applies to http request/response bodies carrying content-encoding gzip/deflate/br/zstd, uploaded archives (zip/tar.gz), and image/document codecs. this is distinct from cme-1317 (xml entity expansion / billion-laughs, which is dtd-specific) and cme-1316 (regex/algorithmic complexity); it complements the os/kernel resource caps of cme-114 (ulimit) and cme-704 (cgroups) by failing fast at the application layer before the host-level limit is reached, keeping the service alive rather than letting the whole process be oom-killed. application input validation harden application cwe-409 cwe-400 cwe-770">
+    <div>
+      <a href="entries/CME-1322.html" class="sr-id">CME-1322</a>
+      <a href="entries/CME-1322.html">Bounded Decompression (Output Size and Ratio Limits)</a>
+      <span class="badge badge-tactic-harden">Harden</span>
+      <span class="badge badge-layer-application">Application</span>
+    </div>
+    <div class="sr-desc">Enforces hard limits on decompression operations to prevent compression-bomb (data-amplification) denial-of-service, where a small highly-compressed i...</div>
+  </li>
+  
 </ul>
 
 <script>
@@ -1458,7 +1468,7 @@
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

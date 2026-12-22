@@ -63,7 +63,7 @@
     "Windows 11",
     "Windows Server 2016+"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "windows-acg-per-process",
       "name": "Enable Arbitrary Code Guard (ACG) per-process via Set-ProcessMitigation",
@@ -89,7 +89,11 @@
           "source": "Microsoft — Customize Exploit Protection",
           "url": "https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

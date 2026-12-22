@@ -91,7 +91,7 @@
       "defaultStatus": "applicable"
     }
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "selinux-enforcing",
       "name": "Enable SELinux enforcing mode and persist across reboots",
@@ -125,7 +125,11 @@
           "source": "CIS RHEL 9 Benchmark — Ensure SELinux is not disabled in bootloader configuration",
           "url": "https://www.cisecurity.org/benchmark/red_hat_linux"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

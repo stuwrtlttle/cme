@@ -77,7 +77,7 @@ COMPILED_STRUCTURAL = [re.compile(p, re.IGNORECASE) for p in STRUCTURAL_PATTERNS
 def classify_entry(entry: dict) -> dict:
     cme_id = entry.get("cme_id", "?")
     name = entry.get("control_name", "?")
-    has_remediation = bool(entry.get("remediation"))
+    has_remediation = bool(entry.get("known_mitigations", entry.get("remediation")))
     verification = entry.get("verification", {})
     commands = verification.get("commands", [])
 
@@ -118,7 +118,7 @@ def classify_entry(entry: dict) -> dict:
         "control_name": name,
         "classification": classification,
         "has_remediation": has_remediation,
-        "remediation_count": len(entry.get("remediation", [])),
+        "remediation_count": len(entry.get("known_mitigations", entry.get("remediation", []))),
         "config_signals": list(set(config_hits))[:3],
         "structural_signals": list(set(structural_hits))[:3],
         "num_commands": len(commands),

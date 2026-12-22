@@ -67,7 +67,7 @@
       "defaultStatus": "applicable"
     }
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "uefi-secure-boot-mok",
       "name": "UEFI Secure Boot verification and MOK key enrollment",
@@ -107,7 +107,37 @@
           "source": "mokutil(1) man page",
           "url": "https://man7.org/linux/man-pages/man1/mokutil.1.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "structured",
+        "scope": "firmware",
+        "review_status": "unreviewed",
+        "basis": "Transcribed from the existing bounded CME Guard verification interpreter; independent product review is pending.",
+        "target_inputs": [],
+        "checks": [
+          {
+            "id": "secure-boot",
+            "probe": {
+              "type": "uefi_secure_boot"
+            },
+            "partial": {
+              "values": [
+                "enabled"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "disabled"
+              ]
+            },
+            "otherwise": "unknown"
+          }
+        ],
+        "aggregation": "all",
+        "limitations": [
+          "Secure Boot alone does not verify MOK enrollment, module signatures, firmware ownership, or persistence."
+        ]
+      }
     }
   ],
   "scf_identifiers": [

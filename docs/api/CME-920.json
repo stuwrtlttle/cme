@@ -64,7 +64,7 @@
     "RHEL 9",
     "Windows Server 2022"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "postgresql-least-privilege",
       "name": "PostgreSQL dedicated application user with DML-only grants",
@@ -105,7 +105,11 @@
           "source": "PostgreSQL — Database Roles",
           "url": "https://www.postgresql.org/docs/current/user-manag.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "mysql-least-privilege",
@@ -147,7 +151,11 @@
           "source": "MySQL — GRANT Statement",
           "url": "https://dev.mysql.com/doc/refman/8.0/en/grant.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

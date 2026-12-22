@@ -116,15 +116,18 @@
     </section>
     {% endif %}
 
-    {% if entry.remediation %}
+    {% if entry.known_mitigations or entry.remediation %}
     <section>
-      <h2>Remediation</h2>
-      {% for rem in entry.remediation %}
+      <h2>Known Mitigations</h2>
+      {% for rem in (entry.known_mitigations or entry.remediation) %}
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">{{ rem.platform }}</span>
           <span class="remediation-name">{{ rem.name }}</span>
         </div>
+        {% if rem.verification %}
+        <p>Mitigation verification: <strong>{{ rem.verification.state }}</strong>{% if rem.verification.review_status %} ({{ rem.verification.review_status }}){% endif %}{% if rem.verification.reason %} — {{ rem.verification.reason }}{% endif %}</p>
+        {% endif %}
         <pre class="remediation-commands"><code>
 {%- for step in rem.steps %}
 {{ step.command }}

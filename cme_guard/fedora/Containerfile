@@ -1,0 +1,13 @@
+# Integration-test image; the CLI itself is also usable directly on a Fedora host.
+FROM registry.fedoraproject.org/fedora:latest
+RUN dnf -y install python3 systemd && dnf clean all
+WORKDIR /app
+COPY cme_guard /app/cme_guard
+RUN printf '#!/bin/sh\nexec /usr/bin/python3 /app/cme_guard/cli.py "$@"\n' > /usr/local/bin/cme-guard && chmod 0755 /usr/local/bin/cme-guard
+COPY data/entries /app/data/entries
+COPY tests/test_cme_guard*.py /app/tests/
+COPY cme_guard/fedora/guard-demo.service /etc/systemd/system/guard-demo.service
+RUN mkdir -p /etc/systemd/system/multi-user.target.wants && \
+    ln -s /etc/systemd/system/guard-demo.service /etc/systemd/system/multi-user.target.wants/guard-demo.service
+STOPSIGNAL SIGRTMIN+3
+CMD ["/usr/sbin/init"]

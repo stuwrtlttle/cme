@@ -41,7 +41,7 @@
     "Fedora CoreOS",
     "Container-optimized OS"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "systemd-protect-system",
       "name": "systemd ProtectSystem=strict drop-in for per-service read-only root",
@@ -89,7 +89,55 @@
           "source": "RHEL 9 — Configuring systemd unit files",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_systemd_unit_files_to_customize_and_optimize_your_system/assembly_working-with-systemd-unit-files_working-with-systemd"
         }
-      ]
+      ],
+      "verification": {
+        "state": "structured",
+        "scope": "service",
+        "review_status": "unreviewed",
+        "basis": "systemd exposes the effective ProtectSystem mode via 'systemctl show -p ProtectSystem'; strict mounts the whole filesystem hierarchy read-only except /dev, /proc and /sys. Per systemd.exec(5). Independent product review pending.",
+        "target_inputs": [
+          {
+            "name": "service",
+            "kind": "service",
+            "required": true,
+            "description": "The systemd service unit whose ProtectSystem setting is being verified (e.g. nginx.service)."
+          }
+        ],
+        "checks": [
+          {
+            "id": "systemd-protectsystem",
+            "probe": {
+              "type": "systemd_property",
+              "property": "ProtectSystem",
+              "target_input": "service"
+            },
+            "enabled": {
+              "values": [
+                "strict"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "no",
+                ""
+              ]
+            },
+            "otherwise": "unknown",
+            "partial": {
+              "values": [
+                "yes",
+                "full"
+              ]
+            }
+          }
+        ],
+        "aggregation": "all",
+        "limitations": [
+          "Reflects the unit's loaded ProtectSystem directive only; it does not prove the service was restarted into that state, nor the read-only status of paths added via ReadWritePaths.",
+          "Requires a target service to be selected; it is not a host-global check.",
+          "Does not establish persistence beyond the current unit configuration or any CVE-specific mitigation."
+        ]
+      }
     },
     {
       "id": "container-readonly-root",
@@ -124,7 +172,11 @@
           "source": "Kubernetes — Pod Security Standards (Restricted)",
           "url": "https://kubernetes.io/docs/concepts/security/pod-security-standards/#restricted"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

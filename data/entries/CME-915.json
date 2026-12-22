@@ -51,7 +51,7 @@
       }
     ]
   },
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "nginx-origin-allowlist",
       "name": "nginx Origin header allowlist with map-based rejection",
@@ -87,7 +87,11 @@
           "source": "nginx — map module documentation",
           "url": "https://nginx.org/en/docs/http/ngx_http_map_module.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "httpd-origin-enforcement",
@@ -124,7 +128,11 @@
           "source": "Apache HTTP Server — mod_setenvif",
           "url": "https://httpd.apache.org/docs/2.4/mod/mod_setenvif.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "haproxy-origin-acl",
@@ -161,7 +169,11 @@
           "source": "HAProxy — ACL documentation",
           "url": "https://docs.haproxy.org/2.8/configuration.html#7"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

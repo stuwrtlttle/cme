@@ -57,7 +57,7 @@
     "Windows Server 2019",
     "Windows Server 2022"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "nftables-egress-deny-internal",
       "name": "nftables egress rules blocking RFC1918, link-local, and cloud metadata",
@@ -95,7 +95,11 @@
           "source": "RHEL 9 — Getting started with nftables",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_firewalls_and_packet_filters/getting-started-with-nftables_firewall-packet-filters"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "kubernetes-egress-networkpolicy",
@@ -134,7 +138,11 @@
           "source": "Kubernetes — Network Policies",
           "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "windows-firewall-egress-block",
@@ -157,7 +165,11 @@
           "source": "Microsoft — New-NetFirewallRule",
           "url": "https://learn.microsoft.com/en-us/powershell/module/netsecurity/new-netfirewallrule"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

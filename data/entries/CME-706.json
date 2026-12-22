@@ -56,7 +56,7 @@
     "Kubernetes 1.25+",
     "OpenShift 4.12+"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "k8s-pss-restricted-label",
       "name": "Kubernetes Pod Security Standards restricted enforcement via namespace labels",
@@ -82,7 +82,11 @@
           "source": "Kubernetes — Enforce Pod Security Standards with Namespace Labels",
           "url": "https://kubernetes.io/docs/tasks/configure-pod-container/enforce-standards-namespace-labels/"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

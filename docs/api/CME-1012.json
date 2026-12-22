@@ -41,7 +41,7 @@
       }
     ]
   },
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "gitleaks-pre-commit",
       "name": "Gitleaks secrets scanner via pre-commit framework",
@@ -83,7 +83,11 @@
           "source": "pre-commit — Installation",
           "url": "https://pre-commit.com/#install"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "confidence": "High",

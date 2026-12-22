@@ -57,7 +57,7 @@
     "RHEL 8",
     "Ubuntu 24.04"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "sysctl-network-hardening",
       "name": "sysctl kernel network stack hardening via /etc/sysctl.d drop-in",
@@ -91,7 +91,252 @@
           "source": "CIS RHEL 9 Benchmark",
           "section": "3.2 Network Parameters (Host and Router)"
         }
-      ]
+      ],
+      "verification": {
+        "state": "structured",
+        "scope": "visible_kernel",
+        "review_status": "unreviewed",
+        "basis": "Transcribed from the existing CME Guard proof-of-concept checker; independent product review is pending.",
+        "target_inputs": [],
+        "checks": [
+          {
+            "id": "net-ipv4-tcp-syncookies",
+            "probe": {
+              "type": "linux_sysctl",
+              "key": "net.ipv4.tcp_syncookies"
+            },
+            "enabled": {
+              "values": [
+                "1"
+              ]
+            },
+            "otherwise": "unknown",
+            "partial": {
+              "values": [
+                "2"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "0"
+              ]
+            }
+          },
+          {
+            "id": "net-ipv4-conf-all-accept-redirects",
+            "probe": {
+              "type": "linux_sysctl",
+              "key": "net.ipv4.conf.all.accept_redirects"
+            },
+            "enabled": {
+              "values": [
+                "0"
+              ]
+            },
+            "otherwise": "unknown",
+            "disabled": {
+              "values": [
+                "1"
+              ]
+            }
+          },
+          {
+            "id": "net-ipv4-conf-default-accept-redirects",
+            "probe": {
+              "type": "linux_sysctl",
+              "key": "net.ipv4.conf.default.accept_redirects"
+            },
+            "enabled": {
+              "values": [
+                "0"
+              ]
+            },
+            "otherwise": "unknown",
+            "disabled": {
+              "values": [
+                "1"
+              ]
+            }
+          },
+          {
+            "id": "net-ipv6-conf-all-accept-redirects",
+            "probe": {
+              "type": "linux_sysctl",
+              "key": "net.ipv6.conf.all.accept_redirects"
+            },
+            "enabled": {
+              "values": [
+                "0"
+              ]
+            },
+            "otherwise": "unknown",
+            "disabled": {
+              "values": [
+                "1"
+              ]
+            }
+          },
+          {
+            "id": "net-ipv6-conf-default-accept-redirects",
+            "probe": {
+              "type": "linux_sysctl",
+              "key": "net.ipv6.conf.default.accept_redirects"
+            },
+            "enabled": {
+              "values": [
+                "0"
+              ]
+            },
+            "otherwise": "unknown",
+            "disabled": {
+              "values": [
+                "1"
+              ]
+            }
+          },
+          {
+            "id": "net-ipv4-conf-all-rp-filter",
+            "probe": {
+              "type": "linux_sysctl",
+              "key": "net.ipv4.conf.all.rp_filter"
+            },
+            "enabled": {
+              "values": [
+                "1"
+              ]
+            },
+            "otherwise": "unknown",
+            "partial": {
+              "values": [
+                "2"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "0"
+              ]
+            }
+          },
+          {
+            "id": "net-ipv4-conf-default-rp-filter",
+            "probe": {
+              "type": "linux_sysctl",
+              "key": "net.ipv4.conf.default.rp_filter"
+            },
+            "enabled": {
+              "values": [
+                "1"
+              ]
+            },
+            "otherwise": "unknown",
+            "partial": {
+              "values": [
+                "2"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "0"
+              ]
+            }
+          },
+          {
+            "id": "net-ipv4-ip-forward",
+            "probe": {
+              "type": "linux_sysctl",
+              "key": "net.ipv4.ip_forward"
+            },
+            "enabled": {
+              "values": [
+                "0"
+              ]
+            },
+            "otherwise": "unknown",
+            "disabled": {
+              "values": [
+                "1"
+              ]
+            }
+          },
+          {
+            "id": "net-ipv4-conf-all-accept-source-route",
+            "probe": {
+              "type": "linux_sysctl",
+              "key": "net.ipv4.conf.all.accept_source_route"
+            },
+            "enabled": {
+              "values": [
+                "0"
+              ]
+            },
+            "otherwise": "unknown",
+            "disabled": {
+              "values": [
+                "1"
+              ]
+            }
+          },
+          {
+            "id": "net-ipv4-conf-default-accept-source-route",
+            "probe": {
+              "type": "linux_sysctl",
+              "key": "net.ipv4.conf.default.accept_source_route"
+            },
+            "enabled": {
+              "values": [
+                "0"
+              ]
+            },
+            "otherwise": "unknown",
+            "disabled": {
+              "values": [
+                "1"
+              ]
+            }
+          },
+          {
+            "id": "net-ipv6-conf-all-accept-source-route",
+            "probe": {
+              "type": "linux_sysctl",
+              "key": "net.ipv6.conf.all.accept_source_route"
+            },
+            "enabled": {
+              "values": [
+                "0"
+              ]
+            },
+            "otherwise": "unknown",
+            "disabled": {
+              "values": [
+                "1"
+              ]
+            }
+          },
+          {
+            "id": "net-ipv6-conf-default-accept-source-route",
+            "probe": {
+              "type": "linux_sysctl",
+              "key": "net.ipv6.conf.default.accept_source_route"
+            },
+            "enabled": {
+              "values": [
+                "0"
+              ]
+            },
+            "otherwise": "unknown",
+            "disabled": {
+              "values": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "aggregation": "all",
+        "limitations": [
+          "Checks current values visible in the executing kernel namespace; container and host scope can differ.",
+          "Does not establish persistence, the actual owning configuration, workload compatibility, or CVE-specific mitigation."
+        ]
+      }
     }
   ],
   "scf_identifiers": [

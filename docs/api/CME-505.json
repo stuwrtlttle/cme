@@ -36,7 +36,7 @@
     "RHEL 9",
     "RHEL 8"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "ima-appraise-enforce",
       "name": "IMA appraise policy with enforce mode via boot parameter",
@@ -76,7 +76,11 @@
           "source": "Kernel.org — IMA documentation",
           "url": "https://www.kernel.org/doc/html/latest/security/IMA.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "ima-custom-policy",
@@ -106,7 +110,11 @@
           "source": "RHEL 9 — Enhancing system security with IMA and EVM",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/enhancing-system-security-with-the-kernel-integrity-subsystem_security-hardening"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

@@ -44,7 +44,7 @@
     "Ubuntu 24.04",
     "Kubernetes"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "systemd-syscall-filter",
       "name": "systemd SystemCallFilter drop-in restricting syscalls to @system-service set",
@@ -92,7 +92,11 @@
           "source": "RHEL 9 — Sandboxing services with systemd",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_systemd_unit_files_to_customize_and_optimize_your_system/assembly_working-with-systemd-unit-files_working-with-systemd"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

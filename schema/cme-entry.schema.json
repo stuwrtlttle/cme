@@ -15,6 +15,7 @@
     "cve_affected": ["cve_schema_version"]
   },
   "allOf": [
+    { "not": { "required": ["known_mitigations", "remediation"] } },
     {
       "if": { "properties": { "evidence_state": { "const": "deterministic" } } },
       "then": { "required": ["verification"], "properties": { "effect_mode": { "const": "preventive" } } }
@@ -163,10 +164,16 @@
       },
       "description": "How a scanner or agent can confirm the control is active"
     },
+    "known_mitigations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/known_mitigation" },
+      "description": "Specific known mitigation implementations of this broad control, with platform, steps, and mitigation-specific verification."
+    },
     "remediation": {
       "type": "array",
       "items": { "$ref": "#/$defs/remediation_variant" },
-      "description": "Platform-specific implementation recipes for deploying this control. Each variant is a self-contained sequence of steps for one platform or implementation approach. Agents select the variant matching the target system's platform and precondition."
+      "deprecated": true,
+      "description": "Legacy alias for known_mitigations; do not author new entries using this field."
     },
     "d3fend_mapping": {
       "type": "object",
@@ -228,7 +235,76 @@
       "enum": ["linux", "rhel", "debian", "kubernetes", "windows", "macos", "any"],
       "description": "Target platform for a command or remediation step"
     },
-    "remediation_variant": {
+    "mitigation_verification": {
+      "type": "object",
+      "description": "Mitigation-specific status verification; structured does not imply independently reviewed or effective against a particular CVE.",
+      "properties": {
+        "state": { "enum": ["structured", "needs_review"] },
+        "reason": { "type": "string", "minLength": 1 },
+        "scope": { "enum": ["visible_kernel", "mount_namespace", "firmware", "host", "service", "process", "container", "cluster", "application", "resource"] },
+        "review_status": { "enum": ["unreviewed", "reviewed"] },
+        "basis": { "type": "string", "minLength": 1 },
+        "target_inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+              "kind": { "enum": ["service", "process", "container", "user", "path", "device", "host", "port", "other"] },
+              "required": { "type": "boolean" },
+              "description": { "type": "string", "minLength": 1 }
+            },
+            "required": ["name", "kind", "required", "description"],
+            "additionalProperties": false
+          }
+        },
+        "checks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/mitigation_check" } },
+        "aggregation": { "enum": ["all"] },
+        "limitations": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      },
+      "required": ["state"],
+      "allOf": [
+        { "if": { "properties": { "state": { "const": "structured" } } },
+          "then": { "required": ["scope", "review_status", "basis", "target_inputs", "checks", "aggregation", "limitations"] } },
+        { "if": { "properties": { "state": { "const": "needs_review" } } },
+          "then": { "required": ["reason"] } }
+      ],
+      "additionalProperties": false
+    },
+    "mitigation_check": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+        "probe": { "$ref": "#/$defs/mitigation_probe" },
+        "enabled": { "$ref": "#/$defs/mitigation_predicate" },
+        "disabled": { "$ref": "#/$defs/mitigation_predicate" },
+        "partial": { "$ref": "#/$defs/mitigation_predicate" },
+        "otherwise": { "const": "unknown" }
+      },
+      "required": ["id", "probe", "otherwise"],
+      "anyOf": [{"required": ["enabled"]}, {"required": ["disabled"]}, {"required": ["partial"]}],
+      "additionalProperties": false
+    },
+    "mitigation_predicate": {
+      "oneOf": [
+        { "type": "object", "properties": { "values": { "type": "array", "items": { "type": "string" }, "minItems": 1, "uniqueItems": true } }, "required": ["values"], "additionalProperties": false },
+        { "type": "object", "properties": { "integer_gt": { "type": "integer" } }, "required": ["integer_gt"], "additionalProperties": false },
+        { "type": "object", "properties": { "contains": { "type": "string", "minLength": 1, "maxLength": 128 } }, "required": ["contains"], "additionalProperties": false }
+      ]
+    },
+    "mitigation_probe": {
+      "oneOf": [
+        { "type": "object", "properties": { "type": { "const": "linux_sysctl" }, "key": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)+$" } }, "required": ["type", "key"], "additionalProperties": false },
+        { "type": "object", "properties": { "type": { "const": "linux_lockdown" } }, "required": ["type"], "additionalProperties": false },
+        { "type": "object", "properties": { "type": { "const": "linux_mount_flags" }, "path": { "type": "string", "pattern": "^/[A-Za-z0-9_./-]+$" }, "required_flags": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["noexec", "nosuid", "nodev"] } } }, "required": ["type", "path", "required_flags"], "additionalProperties": false },
+        { "type": "object", "properties": { "type": { "const": "uefi_secure_boot" } }, "required": ["type"], "additionalProperties": false },
+        { "type": "object", "properties": { "type": { "const": "systemd_property" }, "property": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]*$" }, "target_input": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" } }, "required": ["type", "property", "target_input"], "additionalProperties": false },
+        { "type": "object", "properties": { "type": { "const": "command" }, "argv": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 }, "safety": { "enum": ["read_only", "may_change_state", "unknown"] }, "requires_network": { "type": "boolean" } }, "required": ["type", "argv", "safety", "requires_network"], "additionalProperties": false }
+      ]
+    },
+    "remediation_variant": { "$ref": "#/$defs/known_mitigation", "deprecated": true },
+    "remediation_step": { "$ref": "#/$defs/known_mitigation_step", "deprecated": true },
+    "known_mitigation": {
       "type": "object",
       "required": ["id", "name", "platform", "steps"],
       "properties": {
@@ -252,12 +328,14 @@
         "steps": {
           "type": "array",
           "minItems": 1,
-          "items": { "$ref": "#/$defs/remediation_step" },
+          "items": { "$ref": "#/$defs/known_mitigation_step" },
           "description": "Ordered sequence of implementation steps. Execute in array order; each step may depend on prior steps completing."
         },
+        "verification": { "$ref": "#/$defs/mitigation_verification" },
         "verify": {
           "type": "string",
-          "description": "Verification command to run after all steps complete, confirming the control is now active. Can reference a verification command index (e.g., '#0' for the first verification.commands entry) or be an inline shell command."
+          "deprecated": true,
+          "description": "Legacy unstructured verification command; retain for compatibility, never assume it is safe or yields an unambiguous status."
         },
         "references": {
           "type": "array",
@@ -275,7 +353,7 @@
       },
       "additionalProperties": false
     },
-    "remediation_step": {
+    "known_mitigation_step": {
       "type": "object",
       "required": ["description", "command"],
       "properties": {

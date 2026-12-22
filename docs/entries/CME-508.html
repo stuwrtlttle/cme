@@ -140,13 +140,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">windows</span>
           <span class="remediation-name">Quote unquoted Windows service executable paths via registry</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 Get-WmiObject win32_service | Where-Object { $_.PathName -notlike &#39;&#34;*&#39; -and $_.PathName -match &#39;\s&#39; } | Select-Object Name, PathName | Format-Table -AutoSize
 Set-ItemProperty -Path &#39;HKLM:\SYSTEM\CurrentControlSet\Services\&lt;service_name&gt;&#39; -Name ImagePath -Value &#39;&#34;&lt;path_to_exe&gt;&#34; &lt;arguments&gt;&#39;
@@ -236,7 +239,7 @@ Get-WmiObject win32_service | Where-Object { $_.PathName -notlike &#39;&#34;*&#3
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

@@ -44,7 +44,7 @@
       }
     ]
   },
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "httpd-maxconnectionsperchild",
       "name": "Apache httpd worker recycling via MaxConnectionsPerChild",
@@ -80,7 +80,11 @@
           "source": "Apache HTTP Server — MaxConnectionsPerChild Directive",
           "url": "https://httpd.apache.org/docs/2.4/mod/mpm_common.html#maxconnectionsperchild"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "php-fpm-max-requests",
@@ -110,7 +114,11 @@
           "source": "PHP-FPM — pm.max_requests",
           "url": "https://www.php.net/manual/en/install.fpm.configuration.php"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "gunicorn-max-requests",
@@ -140,7 +148,11 @@
           "source": "Gunicorn — Settings: max_requests",
           "url": "https://docs.gunicorn.org/en/stable/settings.html#max-requests"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

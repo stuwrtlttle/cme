@@ -1,7 +1,7 @@
 {
   "cme_id": "CME-922",
   "control_name": "Trusted Source Validation for Security Decisions (Anti-Spoofing)",
-  "description": "Security-relevant request attributes \u2014 caller identity, authentication state, source address, request origin, and anti-CSRF tokens \u2014 are derived from server-side trusted state or cryptographically bound session tokens, never from client-controllable request fields. The application does not make authentication or authorization decisions based on arbitrary request headers (for example X-Forwarded-For or X-Real-IP unless set by a trusted reverse proxy and stripped from client input), client-set cookies validated only by comparison against a matching request parameter (double-submit without a server-bound secret), or hidden form fields. Prevents authentication-bypass-by-spoofing and reliance-on-untrusted-input defects where an attacker forges a security decision by controlling both sides of the check. Distinct from CSRF synchronizer-token controls (CWE-352), from origin enforcement (CME-915), and from cross-boundary data sanitization (CME-1321): this control governs the trustworthiness of the inputs a security decision is made from, not the sanitization of data crossing the boundary.",
+  "description": "Security-relevant request attributes — caller identity, authentication state, source address, request origin, and anti-CSRF tokens — are derived from server-side trusted state or cryptographically bound session tokens, never from client-controllable request fields. The application does not make authentication or authorization decisions based on arbitrary request headers (for example X-Forwarded-For or X-Real-IP unless set by a trusted reverse proxy and stripped from client input), client-set cookies validated only by comparison against a matching request parameter (double-submit without a server-bound secret), or hidden form fields. Prevents authentication-bypass-by-spoofing and reliance-on-untrusted-input defects where an attacker forges a security decision by controlling both sides of the check. Distinct from CSRF synchronizer-token controls (CWE-352), from origin enforcement (CME-915), and from cross-boundary data sanitization (CME-1321): this control governs the trustworthiness of the inputs a security decision is made from, not the sanitization of data crossing the boundary.",
   "tactic": "Harden",
   "category": "Application Controls",
   "category_id": "application-controls",
@@ -43,7 +43,7 @@
     "commands": [
       {
         "command": "grep -rniE 'x-forwarded-for|x-real-ip|x-original-url|request\\.(headers|cookies)\\[[^]]*(role|admin|user|auth|is_)' <app_source>/ | grep -viE 'strip|remove|del|sanitiz|trusted_proxy'",
-        "expected": "Empty or review-only \u2014 no security decision is made directly from client-controllable headers/cookies without a trusted-proxy guard",
+        "expected": "Empty or review-only — no security decision is made directly from client-controllable headers/cookies without a trusted-proxy guard",
         "platform": "any"
       },
       {
@@ -53,12 +53,12 @@
       },
       {
         "command": "url=\"${CME922_TARGET_URL:-http://localhost:8080/admin/}\"; curl -s -o /dev/null -w '%{http_code}' -H 'X-Forwarded-For: 127.0.0.1' -H 'X-Real-IP: 127.0.0.1' \"$url\"",
-        "expected": "401 or 403 \u2014 spoofed trusted-source headers do not grant access at CME922_TARGET_URL",
+        "expected": "401 or 403 — spoofed trusted-source headers do not grant access at CME922_TARGET_URL",
         "platform": "any"
       }
     ]
   },
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "reverse-proxy-header-sanitization",
       "name": "Strip/override client-supplied trust headers at the nginx reverse proxy",
@@ -110,7 +110,11 @@
           "url": "https://httpd.apache.org/docs/current/mod/mod_remoteip.html",
           "section": "mod_remoteip / RequestHeader unset (equivalent on httpd)"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "ingress-header-sanitization",
@@ -147,7 +151,11 @@
           "url": "https://docs.openshift.com/container-platform/latest/networking/routes/route-configuration.html",
           "section": "haproxy.router.openshift.io/set-forwarded-headers"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [
@@ -229,17 +237,17 @@
     {
       "source": "CVE-2026-59914",
       "url": "https://access.redhat.com/security/cve/cve-2026-59914",
-      "section": "Dell Display and Peripheral Manager \u2014 arbitrary code execution via authentication bypass by spoofing"
+      "section": "Dell Display and Peripheral Manager — arbitrary code execution via authentication bypass by spoofing"
     },
     {
       "source": "CVE-2026-48551",
       "url": "https://access.redhat.com/security/cve/cve-2026-48551",
-      "section": "Nagios Core/XI \u2014 CSRF protection bypass via matching cookie and request parameter"
+      "section": "Nagios Core/XI — CSRF protection bypass via matching cookie and request parameter"
     },
     {
       "source": "CVE-2026-47228",
       "url": "https://access.redhat.com/security/cve/cve-2026-47228",
-      "section": "Admidio \u2014 arbitrary user password reset via CSRF (missing server-bound token)"
+      "section": "Admidio — arbitrary user password reset via CSRF (missing server-bound token)"
     }
   ]
 }

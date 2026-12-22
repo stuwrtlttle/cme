@@ -40,7 +40,7 @@
     "RHEL 8",
     "Ubuntu 24.04"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "mount-nosuid",
       "name": "Mount /home, /var, and /tmp with nosuid to block SUID privilege escalation",
@@ -73,27 +73,27 @@
         },
         {
           "description": "Persist nosuid for /home in /etc/fstab; add the option if /home is listed, or append an entry if not",
-          "command": "grep -q '[[:space:]]/home[[:space:]]' /etc/fstab && sed -i '/[[:space:]]\/home[[:space:]]/ s/defaults/defaults,nosuid/' /etc/fstab || echo '# CME-503: nosuid on /home — add nosuid to existing /home mount entry manually'",
+          "command": "grep -q '[[:space:]]/home[[:space:]]' /etc/fstab && sed -i '/[[:space:]]/home[[:space:]]/ s/defaults/defaults,nosuid/' /etc/fstab || echo '# CME-503: nosuid on /home — add nosuid to existing /home mount entry manually'",
           "idempotent": false,
           "requires_restart": "system",
           "reversible": true,
-          "undo": "sed -i '/[[:space:]]\/home[[:space:]]/ s/,nosuid//' /etc/fstab"
+          "undo": "sed -i '/[[:space:]]/home[[:space:]]/ s/,nosuid//' /etc/fstab"
         },
         {
           "description": "Persist nosuid for /var in /etc/fstab",
-          "command": "grep -q '[[:space:]]/var[[:space:]]' /etc/fstab && sed -i '/[[:space:]]\/var[[:space:]]/ s/defaults/defaults,nosuid/' /etc/fstab || echo '# CME-503: nosuid on /var — add nosuid to existing /var mount entry manually'",
+          "command": "grep -q '[[:space:]]/var[[:space:]]' /etc/fstab && sed -i '/[[:space:]]/var[[:space:]]/ s/defaults/defaults,nosuid/' /etc/fstab || echo '# CME-503: nosuid on /var — add nosuid to existing /var mount entry manually'",
           "idempotent": false,
           "requires_restart": "system",
           "reversible": true,
-          "undo": "sed -i '/[[:space:]]\/var[[:space:]]/ s/,nosuid//' /etc/fstab"
+          "undo": "sed -i '/[[:space:]]/var[[:space:]]/ s/,nosuid//' /etc/fstab"
         },
         {
           "description": "Persist nosuid for /tmp in /etc/fstab",
-          "command": "grep -q '[[:space:]]/tmp[[:space:]]' /etc/fstab && sed -i '/[[:space:]]\/tmp[[:space:]]/ s/defaults/defaults,nosuid/' /etc/fstab || echo 'tmpfs /tmp tmpfs defaults,nosuid 0 0' >> /etc/fstab",
+          "command": "grep -q '[[:space:]]/tmp[[:space:]]' /etc/fstab && sed -i '/[[:space:]]/tmp[[:space:]]/ s/defaults/defaults,nosuid/' /etc/fstab || echo 'tmpfs /tmp tmpfs defaults,nosuid 0 0' >> /etc/fstab",
           "idempotent": false,
           "requires_restart": "system",
           "reversible": true,
-          "undo": "sed -i '/[[:space:]]\/tmp[[:space:]]/ s/,nosuid//' /etc/fstab"
+          "undo": "sed -i '/[[:space:]]/tmp[[:space:]]/ s/,nosuid//' /etc/fstab"
         }
       ],
       "verify": "mount | grep '/tmp ' | grep nosuid && mount | grep '/home ' | grep nosuid && mount | grep '/var ' | grep nosuid",
@@ -106,7 +106,83 @@
           "source": "RHEL 9 Security Hardening — Securing mount points",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/index"
         }
-      ]
+      ],
+      "verification": {
+        "state": "structured",
+        "scope": "mount_namespace",
+        "review_status": "unreviewed",
+        "basis": "Transcribed from the existing bounded CME Guard verification interpreter; independent product review is pending.",
+        "target_inputs": [],
+        "checks": [
+          {
+            "id": "mount-home",
+            "probe": {
+              "type": "linux_mount_flags",
+              "path": "/home",
+              "required_flags": [
+                "nosuid"
+              ]
+            },
+            "enabled": {
+              "values": [
+                "enabled"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "disabled"
+              ]
+            },
+            "otherwise": "unknown"
+          },
+          {
+            "id": "mount-var",
+            "probe": {
+              "type": "linux_mount_flags",
+              "path": "/var",
+              "required_flags": [
+                "nosuid"
+              ]
+            },
+            "enabled": {
+              "values": [
+                "enabled"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "disabled"
+              ]
+            },
+            "otherwise": "unknown"
+          },
+          {
+            "id": "mount-tmp",
+            "probe": {
+              "type": "linux_mount_flags",
+              "path": "/tmp",
+              "required_flags": [
+                "nosuid"
+              ]
+            },
+            "enabled": {
+              "values": [
+                "enabled"
+              ]
+            },
+            "disabled": {
+              "values": [
+                "disabled"
+              ]
+            },
+            "otherwise": "unknown"
+          }
+        ],
+        "aggregation": "all",
+        "limitations": [
+          "Checks effective flags in the current mount namespace, not persisted configuration or other service namespaces."
+        ]
+      }
     }
   ],
   "scf_identifiers": [

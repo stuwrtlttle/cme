@@ -305,34 +305,41 @@ async def get_verification_commands(cme_id: str) -> str:
 
 
 @mcp.tool()
-async def get_remediation_commands(cme_id: str, platform: str = "") -> str:
-    """Get platform-specific remediation steps for a CME control.
+async def get_known_mitigations(cme_id: str, platform: str = "") -> str:
+    """Get specific known mitigation implementations and verification metadata for a CME.
 
-    Returns implementation commands an administrator can run to enable
-    the control on a target system, with safety metadata (idempotent,
-    requires_restart, reversible, undo).
-
-    Args:
-        cme_id: CME identifier (e.g., "CME-202")
-        platform: Optional platform filter (linux, rhel, debian, kubernetes, windows, macos, any)
+    Platform filtering is exact; an empty platform returns all known mitigations.
+    Verification and prerequisite commands are data and are not executed.
     """
     cme_id_upper = cme_id.upper()
     entry = await _run_db(lambda conn: db.get_entry(conn, cme_id_upper))
     if not entry:
         return json.dumps({"error": f"No entry found for {cme_id}"})
-    remediation = entry.get("remediation", [])
+    mitigations = entry.get("known_mitigations", entry.get("remediation", []))
     if platform:
-        remediation = [r for r in remediation if r["platform"] == platform.lower()]
-    if not remediation:
-        msg = f"No remediation data for {cme_id_upper}"
-        if platform:
-            msg += f" on platform '{platform}'"
-        return json.dumps({"cme_id": cme_id_upper, "message": msg})
-    return json.dumps({
-        "cme_id": entry["cme_id"],
-        "control_name": entry["control_name"],
-        "remediation": remediation,
-    }, indent=2)
+        mitigations = [item for item in mitigations if item.get("platform") == platform.lower()]
+    return json.dumps({"cme_id": cme_id_upper, "control_name": entry["control_name"],
+                       "known_mitigations": mitigations}, indent=2)
+
+
+@mcp.tool()
+async def get_remediation_commands(cme_id: str, platform: str = "") -> str:
+    """Deprecated compatibility alias for get_known_mitigations.
+
+    Returns the legacy remediation response key; new integrations should use
+    get_known_mitigations and its known_mitigations key instead.
+    """
+    result = json.loads(await get_known_mitigations(cme_id, platform))
+    if "known_mitigations" in result:
+        mitigations = result.pop("known_mitigations")
+        if mitigations:
+            result["remediation"] = mitigations
+        else:
+            message = f"No remediation data for {cme_id.upper()}"
+            if platform:
+                message += f" on platform '{platform}'"
+            return json.dumps({"cme_id": cme_id.upper(), "message": message})
+    return json.dumps(result, indent=2)
 
 
 @mcp.tool()

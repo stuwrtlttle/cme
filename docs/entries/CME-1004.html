@@ -106,13 +106,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">AIDE file integrity monitoring with systemd timer</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 dnf install -y aide
 aide --init &amp;&amp; mv /var/lib/aide/aide.db.new.gz /var/lib/aide/aide.db.gz
@@ -214,7 +217,7 @@ printf &#39;[Unit]\nDescription=AIDE integrity check\n\n[Service]\nType=oneshot\
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

@@ -66,7 +66,7 @@
     "Kubernetes with CNI plugin (Calico, Cilium, Weave, Antrea)",
     "OpenShift 4.x"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "k8s-default-deny-networkpolicy",
       "name": "Kubernetes default-deny NetworkPolicy with explicit allow rules",
@@ -100,7 +100,11 @@
           "source": "Kubernetes Network Policy Recipes",
           "url": "https://github.com/ahmetb/kubernetes-network-policy-recipes"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

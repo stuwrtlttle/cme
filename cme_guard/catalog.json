@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "candidates": [
+    {
+      "id": "systemd-protect-system",
+      "cme_id": "CME-501",
+      "source_file": "data/entries/CME-501.json",
+      "source_sha256": "41b6ef33228ad061da7436168c778ba8c4579619fa5f272c13623674518b0a95",
+      "remediation_id": "systemd-protect-system",
+      "handler": "systemd_protect_system",
+      "review_status": "proof-of-concept only; not product-reviewed or supported",
+      "intent": "Restrict writes in the service's filesystem view using systemd ProtectSystem=strict.",
+      "limitations": [
+        "This is a service-level filesystem view, not proof that the host root filesystem is read-only.",
+        "Writable paths, mount namespaces, privileges, service behavior, and platform support affect the outcome.",
+        "The taxonomy entry is unquantified. This candidate does not assert a CVE-specific effect or risk reduction."
+      ],
+      "operator_checks": [
+        "Identify the configuration owner, service dependencies, required writable paths, and existing overrides.",
+        "Review the exact change and test and recovery plans; use the owning configuration-management system.",
+        "Trial on a non-production instance or canary and exercise representative and infrequent application paths.",
+        "After an authorized restart, verify the running service and workload behavior; re-test after relevant changes."
+      ]
+    }
+  ]
+}

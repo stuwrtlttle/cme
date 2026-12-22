@@ -66,7 +66,7 @@
     "Windows Server 2019",
     "Windows Server 2022"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "crypto-policies-default",
       "name": "System-wide crypto policy enforcement via update-crypto-policies",
@@ -95,7 +95,11 @@
           "source": "RHEL 9 — System-wide cryptographic policies",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/using-the-system-wide-cryptographic-policies_security-hardening"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "windows-schannel-tls-hardening",
@@ -133,7 +137,11 @@
           "source": "Microsoft — TLS/SSL protocol management",
           "url": "https://learn.microsoft.com/en-us/windows-server/security/tls/tls-registry-settings"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

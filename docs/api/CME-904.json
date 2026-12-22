@@ -60,7 +60,7 @@
   "platforms": [
     "Any"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "modsecurity-apache-crs",
       "name": "ModSecurity with OWASP CRS on Apache httpd",
@@ -109,7 +109,11 @@
           "source": "RHEL 9 — Configuring ModSecurity",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/deploying_web_servers_and_reverse_proxies/setting-apache-http-server_deploying-web-servers-and-reverse-proxies"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "modsecurity-nginx-crs",
@@ -159,7 +163,11 @@
           "source": "ModSecurity v3 nginx connector",
           "url": "https://github.com/owasp-modsecurity/ModSecurity-nginx"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

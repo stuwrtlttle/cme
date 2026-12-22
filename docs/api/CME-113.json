@@ -65,7 +65,7 @@
       "defaultStatus": "applicable"
     }
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "windows-cfg-system",
       "name": "Enable Control Flow Guard (CFG) system-wide via Set-ProcessMitigation",
@@ -99,7 +99,11 @@
           "source": "Microsoft — Control Flow Guard",
           "url": "https://learn.microsoft.com/en-us/windows/win32/secbp/control-flow-guard"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

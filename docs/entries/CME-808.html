@@ -153,13 +153,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">windows</span>
           <span class="remediation-name">Windows LAPS policy configuration via registry</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 New-Item -Path &#39;HKLM:\SOFTWARE\Policies\Microsoft Services\AdmPwd&#39; -Force | Out-Null; Set-ItemProperty -Path &#39;HKLM:\SOFTWARE\Policies\Microsoft Services\AdmPwd&#39; -Name AdmPwdEnabled -Value 1 -Type DWord
 Set-ItemProperty -Path &#39;HKLM:\SOFTWARE\Policies\Microsoft Services\AdmPwd&#39; -Name PasswordComplexity -Value 4 -Type DWord; Set-ItemProperty -Path &#39;HKLM:\SOFTWARE\Policies\Microsoft Services\AdmPwd&#39; -Name PasswordLength -Value 20 -Type DWord; Set-ItemProperty -Path &#39;HKLM:\SOFTWARE\Policies\Microsoft Services\AdmPwd&#39; -Name PasswordAgeDays -Value 30 -Type DWord
@@ -318,7 +321,7 @@ Reset-LapsPassword -ErrorAction SilentlyContinue; gpupdate /force</code></pre>
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

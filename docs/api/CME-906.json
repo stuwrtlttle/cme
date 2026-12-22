@@ -65,7 +65,7 @@
   "platforms": [
     "Any"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "nginx-rate-limit",
       "name": "nginx rate limiting with limit_req_zone",
@@ -109,7 +109,11 @@
           "source": "nginx — ngx_http_limit_req_module",
           "url": "https://nginx.org/en/docs/http/ngx_http_limit_req_module.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "httpd-mod-evasive",
@@ -147,7 +151,11 @@
           "source": "mod_evasive — Apache DoS evasion module",
           "url": "https://github.com/jzdziarski/mod_evasive"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "iis-dynamic-ip-security",
@@ -186,7 +194,11 @@
           "source": "Microsoft — Dynamic IP Restrictions in IIS",
           "url": "https://learn.microsoft.com/en-us/iis/configuration/system.webserver/security/dynamicipsecurity/"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

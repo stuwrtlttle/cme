@@ -50,7 +50,7 @@
     "RHEL 8",
     "Fedora"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "selinux-restrictive-booleans",
       "name": "Set security-relevant SELinux booleans to restrictive (off) values",
@@ -100,7 +100,11 @@
           "source": "CIS RHEL 9 Benchmark — SELinux Boolean Hardening",
           "url": "https://www.cisecurity.org/benchmark/red_hat_linux"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

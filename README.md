@@ -4,6 +4,8 @@ A structured taxonomy of defensive security controls mapped to CVSS vector atten
 
 See the [MCP server reference](https://cmetaxonomy.org/mcp-reference.html) for the complete tool, resource, and connection guide.
 
+For the experimental CME Taxonomy sync and platform-filtered control inventory CLI, see the [CME Guard proof of concept](cme_guard/README.md).
+
 ---
 
 ## Table of Contents
@@ -56,6 +58,8 @@ See the [MCP server reference](https://cmetaxonomy.org/mcp-reference.html) for t
 While **CVE** identifies specific vulnerabilities and **CWE** identifies classes of weaknesses, **CME** identifies the **defensive controls** that mitigate them. 
 
 A CME entry names a verifiable defensive control for an identified class of weaknesses and products. It records the control's primary effect (preventive, detective, or corrective), evidence maturity, operating conditions, verification, and typed relationships to other controls and frameworks. CVSS is CME's flagship scoring binding where applicable, not the membership test for a control.
+
+A CME ID identifies a broad mitigating control. Its optional `known_mitigations` array identifies specific implementations, with platform-specific steps and mitigation-specific `verification` metadata. `verification.state: structured` describes machine-readable checks but does not itself establish independent review or CVE-specific efficacy; `needs_review` marks legacy checks whose scope or expected behavior is not yet established. The older `remediation` field is a deprecated input alias; new entries should use `known_mitigations`. Entries must not contain both aliases.
 
 Each CME entry carries:
 
@@ -223,6 +227,8 @@ CME_DB_BACKEND=postgres CME_TRANSPORT=streamable-http uv run python -m src.serve
 | `simulate_cve_risk` | The "Risk Negotiation" tool. Feed in a CVE's base score, CVSS vector string, and active CME controls — get back the modified vector showing exactly how each metric shifts. |
 | `list_cme_taxonomy` | Returns the full taxonomy hierarchy: all tactics with entry counts, all categories with their tactic, control layer, and counts. |
 | `get_verification_commands` | Returns the shell commands a scanner or agent can run to verify whether a specific control is active on a target system. |
+| `get_known_mitigations` | Returns specific known mitigation implementations, including mitigation-specific structured verification when available. |
+| `get_remediation_commands` | Deprecated compatibility alias for `get_known_mitigations`; returns the legacy `remediation` response key. |
 | `get_cme_coverage_summary` | Returns aggregate coverage statistics: CWE IDs covered with counts, CVSS metric transitions, per-tactic and per-category breakdowns. |
 | `get_mitigations_for_product` | Given a product identifier (CPE, PURL, vendor/product, or platform), finds all CME entries applicable to that product via structural join against `cve_affected` data. The flagship cross-referencing tool for CVE-to-CME matching. |
 
@@ -935,6 +941,8 @@ The static site at [cmetaxonomy.org](https://cmetaxonomy.org) is generated from 
 ```bash
 uv run python build_site.py
 ```
+
+The builder preserves unrelated files under `docs/` instead of clearing the directory. It warns about, but does not delete, potentially stale pages for removed entries; review those files explicitly so old direct URLs do not remain published.
 
 This reads all `data/entries/*.json` files and produces HTML pages in `docs/`:
 - `docs/index.html` — overview, usage guide, and entry terminology

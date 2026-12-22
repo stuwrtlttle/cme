@@ -52,7 +52,7 @@
       }
     ]
   },
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "systemd-ld-env-hardening",
       "name": "systemd drop-in to clear LD_PRELOAD and LD_LIBRARY_PATH per service",
@@ -96,7 +96,11 @@
           "source": "RHEL 9 — Customizing systemd unit files",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_basic_system_settings/managing-system-services-with-systemctl_configuring-basic-system-settings#proc_customizing-existing-unit-files_managing-system-services-with-systemctl"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "ld-search-path-hardening",
@@ -125,7 +129,11 @@
           "source": "RHEL 9 Security Hardening — Shared library hardening",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/security_hardening/index"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

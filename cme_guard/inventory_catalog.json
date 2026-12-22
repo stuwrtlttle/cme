@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "controls": [
+    {
+      "cme_id": "CME-101",
+      "handler": "kernel_aslr",
+      "remediation_id": "sysctl-full-aslr",
+      "scope": "visible_kernel",
+      "source_sha256": "56c032ca409adcd4b7dd0b41c2c2196132e59bbec8365f843475ae58c80ca19e",
+      "potential_effect": "Full ASLR randomizes process address layouts and can make some memory-corruption exploitation harder, subject to the process and vulnerability.",
+      "enable": "Set kernel.randomize_va_space=2; arrange persistence through the system configuration owner.",
+      "disable": "To deliberately disable ASLR, set kernel.randomize_va_space=0. This weakens protection; restoring a prior configuration instead requires the exact previously recorded value and policy.",
+      "limitation": "Per-process settings, binaries and the attack path matter; this global setting is not proof that a particular process or CVE is protected."
+    },
+    {
+      "cme_id": "CME-108",
+      "handler": "kernel_kptr",
+      "remediation_id": "sysctl-kptr-restrict",
+      "scope": "visible_kernel",
+      "source_sha256": "f5dfe2567dd56efe434f901d1e8416122d73293afb0d72b991631cf2f56fcefc",
+      "potential_effect": "Restricts kernel pointer exposure through applicable kernel interfaces; this may make some attacks harder when pointer disclosure is relevant.",
+      "enable": "Set kernel.kptr_restrict=1 or 2; assess diagnostics before choosing and arrange persistence through the configuration owner.",
+      "disable": "To disable the restriction, set kernel.kptr_restrict=0. This weakens protection; to roll back a change restore the exact prior value and policy.",
+      "limitation": "Visibility depends on the interface, privileges and selected value; value 2 can interfere with debugging."
+    },
+    {
+      "cme_id": "CME-118",
+      "handler": "protected_links",
+      "remediation_id": "sysctl-protected-links",
+      "scope": "visible_kernel",
+      "source_sha256": "44313f4997f20a67983298f048cd728c1b0140cdad5e9a6027c767d9681fac95",
+      "potential_effect": "Restricts some unsafe link and file operations, including certain operations in shared sticky directories, when the relevant kernel conditions apply.",
+      "enable": "Configure fs.protected_symlinks=1, fs.protected_hardlinks=1, fs.protected_regular=2 and fs.protected_fifos=2; coordinate persistence with the configuration owner.",
+      "disable": "Setting these values to 0 disables their protections. This weakens protection; roll back by restoring each previously recorded value and policy.",
+      "limitation": "The restrictions address particular link and file-open conditions, not all file access. Applications may rely on behavior that these settings block."
+    },
+    {
+      "cme_id": "CME-301",
+      "handler": "selinux",
+      "remediation_id": "selinux-enforcing",
+      "scope": "visible_kernel",
+      "source_sha256": "3055650fa67d10938d5550c92d63f50445d4111b1767a0c7dc6b8ef619992d1c",
+      "potential_effect": "Enforces the loaded SELinux policy; any containment depends on the vulnerable process domain, the effective policy and resource labels.",
+      "enable": "Where SELinux is enabled and in permissive mode, transition to enforcing and persist the chosen mode through the system configuration owner.",
+      "disable": "Switching to permissive mode disables SELinux enforcement and weakens protection. Recovery must restore the exact previous mode and policy; disabled SELinux may require a separate supported transition.",
+      "limitation": "Enforcing mode alone does not establish that a particular process or CVE is confined. Validate policy, labels, domain and application behavior."
+    },
+    {
+      "cme_id": "CME-501",
+      "handler": "protect_system",
+      "remediation_id": "systemd-protect-system",
+      "scope": "service",
+      "source_sha256": "41b6ef33228ad061da7436168c778ba8c4579619fa5f272c13623674518b0a95",
+      "potential_effect": "Restricts writes in a service filesystem view when systemd applies the setting; it does not make the host root filesystem read-only.",
+      "enable": "For the selected unit, review a [Service] ProtectSystem=strict drop-in, required writable paths, and the planned restart.",
+      "disable": "Remove or modify the specific managed override only after review; restore the exact prior configuration and restart as required. Setting ProtectSystem=no removes this sandboxing and weakens protection.",
+      "limitation": "Loaded unit configuration does not prove the running process has picked it up. Existing writable paths, privileges and namespaces can affect the result."
+    },
+    {
+      "cme_id": "CME-707",
+      "handler": "no_new_privileges",
+      "remediation_id": "systemd-no-new-privileges",
+      "scope": "service",
+      "source_sha256": "e434d5337331db3ceaa2c821bcbfa08481b0f2d82e273f3eec31b2bac73b0d13",
+      "potential_effect": "Prevents gaining new privileges through exec in the applicable service context, such as through set-ID binaries or file capabilities; existing privileges remain.",
+      "enable": "For the selected unit, review a [Service] NoNewPrivileges=yes drop-in and the planned restart.",
+      "disable": "Remove or modify the specific managed override only after review; restore the exact prior configuration and restart as required. Setting NoNewPrivileges=no weakens this defense.",
+      "limitation": "Loaded unit configuration does not establish the running process state. Workloads relying on privilege-gaining executables may fail."
+    }
+  ]
+}

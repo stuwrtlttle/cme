@@ -32,7 +32,7 @@
       }
     ]
   },
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "falco-install",
       "name": "Falco eBPF runtime security installation and configuration",
@@ -73,7 +73,11 @@
           "source": "Falco — Modern eBPF Driver",
           "url": "https://falco.org/docs/install-operate/running/#modern-ebpf"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "confidence": "Medium",

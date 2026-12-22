@@ -51,7 +51,7 @@
     ]
   },
   "confidence": "Medium",
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "systemd-resolved-dnssec",
       "name": "Enable DNSSEC validation in systemd-resolved",
@@ -84,7 +84,11 @@
           "source": "RHEL 9 — Configuring DNS name resolution",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_managing_networking/configuring-the-order-of-dns-servers_configuring-and-managing-networking"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "unbound-dnssec-strict",
@@ -121,7 +125,11 @@
           "source": "Unbound documentation — DNSSEC validation",
           "url": "https://unbound.docs.nlnetlabs.nl/en/latest/topics/filtering/dnssec.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "windows-dns-dnssec",
@@ -151,7 +159,11 @@
           "source": "Microsoft — DNSSEC in Windows Server",
           "url": "https://learn.microsoft.com/en-us/windows-server/networking/dns/dnssec/dnssec-overview"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "platforms": [

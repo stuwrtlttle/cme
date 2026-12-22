@@ -112,13 +112,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">rhel</span>
           <span class="remediation-name">IMA appraise policy with enforce mode via boot parameter</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 grubby --update-kernel=ALL --args=&#39;ima_policy=appraise_tcb ima_appraise=enforce&#39;
 find / -fstype ext4 -o -fstype xfs | xargs -P4 evmctl ima_hash --hashalgo sha256 2&gt;/dev/null
@@ -130,6 +133,9 @@ systemctl reboot</code></pre>
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">Custom IMA measurement and appraisal policy loaded at runtime</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 printf &#39;measure func=BPRM_CHECK\nmeasure func=MMAP_CHECK mask=MAY_EXEC\nappraise func=BPRM_CHECK fowner=0\nappraise func=MMAP_CHECK mask=MAY_EXEC fowner=0\n&#39; &gt; /etc/ima/ima-policy
 cat /etc/ima/ima-policy &gt; /sys/kernel/security/ima/policy</code></pre>
@@ -214,7 +220,7 @@ cat /etc/ima/ima-policy &gt; /sys/kernel/security/ima/policy</code></pre>
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

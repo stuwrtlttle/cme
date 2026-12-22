@@ -48,7 +48,7 @@
   "platforms": [
     "Any"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "nginx-url-normalization",
       "name": "nginx URL canonicalization and encoded-path normalization",
@@ -84,7 +84,11 @@
           "source": "nginx — merge_slashes directive",
           "url": "https://nginx.org/en/docs/http/ngx_http_core_module.html#merge_slashes"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     },
     {
       "id": "httpd-url-canonicalization",
@@ -125,7 +129,11 @@
           "source": "Apache — mod_rewrite",
           "url": "https://httpd.apache.org/docs/2.4/mod/mod_rewrite.html"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [

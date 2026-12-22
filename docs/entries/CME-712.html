@@ -173,13 +173,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">kubernetes</span>
           <span class="remediation-name">Kyverno ClusterPolicy with cosign image signature verification</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 cat &lt;&lt;&#39;POLICY&#39; | kubectl apply -f -
 apiVersion: kyverno.io/v1
@@ -212,6 +215,9 @@ POLICY</code></pre>
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">Podman/CRI-O container image trust policy via policy.json</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 cp /etc/containers/policy.json /etc/containers/policy.json.bak 2&gt;/dev/null; cat &gt; /etc/containers/policy.json &lt;&lt;&#39;POLICY&#39;
 {
@@ -335,7 +341,7 @@ cp &lt;path_to_signing_public_key&gt; /etc/pki/rpm-gpg/&lt;signing_key_file&gt;<
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

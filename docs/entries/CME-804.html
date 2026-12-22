@@ -142,13 +142,16 @@
 
     
     <section>
-      <h2>Remediation</h2>
+      <h2>Known Mitigations</h2>
       
       <div class="remediation-block">
         <div class="remediation-header">
           <span class="remediation-platform">linux</span>
           <span class="remediation-name">sshd key-only authentication via drop-in config</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 printf &#39;PasswordAuthentication no
 KbdInteractiveAuthentication no
@@ -164,6 +167,9 @@ systemctl restart sshd</code></pre>
           <span class="remediation-platform">windows</span>
           <span class="remediation-name">Windows OpenSSH key-only authentication</span>
         </div>
+        
+        <p>Mitigation verification: <strong>needs_review</strong> — Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review.</p>
+        
         <pre class="remediation-commands"><code>
 (Get-Content $env:ProgramData\ssh\sshd_config) -replace &#39;^#?PasswordAuthentication\s+.*&#39;, &#39;PasswordAuthentication no&#39; | Set-Content $env:ProgramData\ssh\sshd_config
 if (-not (Select-String -Path $env:ProgramData\ssh\sshd_config -Pattern &#39;^PubkeyAuthentication yes&#39;)) { Add-Content $env:ProgramData\ssh\sshd_config &#39;PubkeyAuthentication yes&#39; }
@@ -298,7 +304,7 @@ Restart-Service sshd</code></pre>
   </main>
 
   <footer class="site-footer">
-    Generated 2026-11-10 20:25 UTC &middot; 140 entries &middot;
+    Generated 2026-12-22 22:05 UTC &middot; 141 entries &middot;
     Common Mitigation Enumeration (CME)
   </footer>
 </body>

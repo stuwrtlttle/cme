@@ -124,6 +124,7 @@ def init_db(conn: sqlite3.Connection) -> None:
             precondition    TEXT,
             verify          TEXT,
             references_json TEXT,
+            verification_json TEXT,
             variant_order   INTEGER NOT NULL DEFAULT 0
         );
 
@@ -157,6 +158,9 @@ def init_db(conn: sqlite3.Connection) -> None:
         CREATE INDEX IF NOT EXISTS idx_remediation_cme ON remediation_variants(cme_id);
         CREATE INDEX IF NOT EXISTS idx_remediation_steps_variant ON remediation_steps(variant_db_id);
     """)
+    mitigation_columns = {row["name"] for row in conn.execute("PRAGMA table_info(remediation_variants)")}
+    if "verification_json" not in mitigation_columns:
+        conn.execute("ALTER TABLE remediation_variants ADD COLUMN verification_json TEXT")
     columns = {row["name"] for row in conn.execute("PRAGMA table_info(cme_entries)")}
     for name, definition in {
         "effect_mode": "TEXT",
@@ -195,6 +199,8 @@ def insert_function(conn: sqlite3.Connection, function_id: str, func: dict) -> N
 
 
 def insert_entry(conn: sqlite3.Connection, entry: dict) -> None:
+    if "known_mitigations" in entry and "remediation" in entry:
+        raise ValueError("Entry cannot contain both known_mitigations and the legacy remediation field")
     conn.execute(
         """INSERT OR REPLACE INTO cme_entries
            (cme_id, control_name, description, tactic, category, category_id,
@@ -291,14 +297,15 @@ def insert_entry(conn: sqlite3.Connection, entry: dict) -> None:
             (entry["cme_id"], ref["source"], ref.get("url"), ref.get("section")),
         )
 
-    for vi, variant in enumerate(entry.get("remediation", [])):
+    for vi, variant in enumerate(entry.get("known_mitigations", entry.get("remediation", []))):
         cursor = conn.execute(
             """INSERT INTO remediation_variants
-               (cme_id, variant_id, name, platform, precondition, verify, references_json, variant_order)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+               (cme_id, variant_id, name, platform, precondition, verify, references_json, verification_json, variant_order)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (entry["cme_id"], variant["id"], variant["name"], variant["platform"],
              variant.get("precondition"), variant.get("verify"),
-             json.dumps(variant["references"]) if variant.get("references") else None, vi),
+             json.dumps(variant["references"]) if variant.get("references") else None,
+             json.dumps(variant["verification"]) if variant.get("verification") else None, vi),
         )
         variant_db_id = cursor.lastrowid
         for si, step in enumerate(variant.get("steps", [])):
@@ -602,7 +609,7 @@ def _hydrate(conn: sqlite3.Connection, entry: dict) -> dict:
         entry["references"] = [dict(r) for r in refs]
 
     variant_rows = conn.execute(
-        """SELECT id, variant_id, name, platform, precondition, verify, references_json
+        """SELECT id, variant_id, name, platform, precondition, verify, references_json, verification_json
            FROM remediation_variants WHERE cme_id = ? ORDER BY variant_order""",
         (cme_id,),
     ).fetchall()
@@ -622,6 +629,8 @@ def _hydrate(conn: sqlite3.Connection, entry: dict) -> dict:
                 variant["verify"] = vr["verify"]
             if vr["references_json"]:
                 variant["references"] = json.loads(vr["references_json"])
+            if vr["verification_json"]:
+                variant["verification"] = json.loads(vr["verification_json"])
             for s in steps:
                 step = {"command": s["command"], "idempotent": bool(s["idempotent"]),
                         "requires_restart": s["requires_restart"], "reversible": bool(s["reversible"])}
@@ -631,6 +640,6 @@ def _hydrate(conn: sqlite3.Connection, entry: dict) -> dict:
                     step["undo"] = s["undo"]
                 variant["steps"].append(step)
             remediation.append(variant)
-        entry["remediation"] = remediation
+        entry["known_mitigations"] = remediation
 
     return entry

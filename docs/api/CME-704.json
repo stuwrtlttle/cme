@@ -44,7 +44,7 @@
     "Ubuntu 24.04",
     "Kubernetes"
   ],
-  "remediation": [
+  "known_mitigations": [
     {
       "id": "systemd-slice-limits",
       "name": "cgroup v2 resource limits via systemd slice drop-in",
@@ -92,7 +92,41 @@
           "source": "RHEL 9 — Managing system resources with systemd",
           "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/managing_monitoring_and_updating_the_kernel/assembly_using-cgroups-v2-to-control-distribution-of-cpu-resources_managing-monitoring-and-updating-the-kernel"
         }
-      ]
+      ],
+      "verification": {
+        "state": "structured",
+        "scope": "service",
+        "review_status": "unreviewed",
+        "basis": "systemctl show -p MemoryMax reports a byte count when a hard memory cap is set and the literal 'infinity' when unset; confirmed against systemd.resource-control(5) and the org.freedesktop.systemd1 D-Bus API (MemoryMax is uint64). Independent product review pending.",
+        "target_inputs": [
+          {
+            "name": "service",
+            "kind": "service",
+            "required": true,
+            "description": "The systemd service unit whose MemoryMax cgroup limit is being verified."
+          }
+        ],
+        "checks": [
+          {
+            "id": "memory-max",
+            "probe": {
+              "type": "systemd_property",
+              "property": "MemoryMax",
+              "target_input": "service"
+            },
+            "enabled": {
+              "integer_gt": 0
+            },
+            "otherwise": "unknown"
+          }
+        ],
+        "aggregation": "all",
+        "limitations": [
+          "Positive check only: a finite MemoryMax byte value confirms a hard memory cap is set (enabled); 'infinity' (no limit) and any non-numeric value read as 'unknown', never 'disabled'.",
+          "Verifies only MemoryMax. TasksMax and CPUQuota are excluded because their defaults are finite/derived and a presence check cannot distinguish them from a deliberate limit.",
+          "Reflects systemd's configured policy, not kernel enforcement; requires a target service and does not establish persistence or CVE-specific mitigation."
+        ]
+      }
     },
     {
       "id": "kubernetes-resource-limits",
@@ -127,7 +161,11 @@
           "source": "Kubernetes — LimitRange",
           "url": "https://kubernetes.io/docs/concepts/policy/limit-range/"
         }
-      ]
+      ],
+      "verification": {
+        "state": "needs_review",
+        "reason": "Legacy verification is free-form; mitigation-specific scope, expected states, and safe probe need review."
+      }
     }
   ],
   "scf_identifiers": [
