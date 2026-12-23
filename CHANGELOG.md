@@ -2,6 +2,12 @@
 
 All notable changes to the CME (Common Mitigation Enumeration) project are documented here.
 
+## 2026-12-23
+
+### Auto-generated changelog
+
+- `eaf4d2f` Remove CME Guard from taxonomy repo
+
 ## 2026-12-22
 
 ### Auto-generated changelog
