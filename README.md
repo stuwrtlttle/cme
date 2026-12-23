@@ -4,8 +4,6 @@ A structured taxonomy of defensive security controls mapped to CVSS vector atten
 
 See the [MCP server reference](https://cmetaxonomy.org/mcp-reference.html) for the complete tool, resource, and connection guide.
 
-For the experimental CME Taxonomy sync and platform-filtered control inventory CLI, see the [CME Guard proof of concept](cme_guard/README.md).
-
 ---
 
 ## Table of Contents

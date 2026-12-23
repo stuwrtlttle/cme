@@ -10,13 +10,5 @@ dist/
 .claude/settings.local.json
 
 # Generated static site — rebuilt by build_site.py on every deploy (VPS) and
-# never consumed from git. Keep hand-authored docs (cme-guard-design/,
-# cme-guard-portfolio-proposal.*) tracked; ignore only build output.
-docs/index.html
-docs/by-tactic.html
-docs/by-cwe.html
-docs/search.html
-docs/mcp-reference.html
-docs/style.css
-docs/entries/
-docs/api/
+# never consumed from git. Entire docs/ is build output.
+docs/
